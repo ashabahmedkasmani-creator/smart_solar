@@ -10,3 +10,7 @@ Flask-Login
 Flask-Mail
 Flask-Migrate
 psycopg2-binary
+Flask
+Flask-SQLAlchemy
+Flask-Migrate
+psycopg2-binary
