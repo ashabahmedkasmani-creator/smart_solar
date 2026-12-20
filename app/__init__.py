@@ -3,7 +3,7 @@ from flask import Flask, session
 from flask_sqlalchemy import SQLAlchemy
 from flask_login import LoginManager
 from sqlalchemy import inspect
-from config import Config
+from config import Config, INSTANCE_DIR
 from flask_mail import Mail
 from flask_migrate import Migrate
 
@@ -15,7 +15,9 @@ migrate = Migrate()
 
 
 def create_app(config_class=Config):
-    app = Flask(__name__)
+    # Vercel par writable instance directory use hogi
+    app = Flask(__name__, instance_path=INSTANCE_DIR)
+
     app.config.from_object(config_class)
 
     mail.init_app(app)
@@ -42,7 +44,6 @@ def create_app(config_class=Config):
     app.jinja_env.globals['APP_TITLE'] = app.config['APP_TITLE']
     app.jinja_env.globals['APP_TAGLINE'] = app.config['APP_TAGLINE']
     app.jinja_env.globals['COMPANY_EMAIL'] = app.config['COMPANY_EMAIL']
-
     app.jinja_env.globals['GOOGLE_CLIENT_ID'] = app.config['GOOGLE_CLIENT_ID']
 
     from app.roles import dashboard_for, label_for, get_user_roles
@@ -93,12 +94,27 @@ def create_app(config_class=Config):
             return {'notification_unread_count': 0}
 
         roles = session.get('roles') or [session.get('role')]
+
         if isinstance(roles, str):
             roles = [roles]
-        if 'customer' in roles and not any(r in {'admin', 'finance', 'sales', 'engineer', 'technician', 'inventory_manager'} for r in roles):
-            unread = Notification.query.filter_by(customer_id=user_id, is_read=False).count()
+
+        if 'customer' in roles and not any(
+            r in {
+                'admin', 'finance', 'sales',
+                'engineer', 'technician', 'inventory_manager'
+            }
+            for r in roles
+        ):
+            unread = Notification.query.filter_by(
+                customer_id=user_id,
+                is_read=False
+            ).count()
         else:
-            unread = Notification.query.filter_by(user_id=user_id, is_read=False).count()
+            unread = Notification.query.filter_by(
+                user_id=user_id,
+                is_read=False
+            ).count()
+
         return {'notification_unread_count': unread}
 
     @app.context_processor
@@ -107,12 +123,17 @@ def create_app(config_class=Config):
         from app.models import ChatSession
 
         roles = session.get('roles') or [session.get('role')]
+
         if isinstance(roles, str):
             roles = [roles]
+
         if 'sales' in roles or 'admin' in roles:
-            pending_chat_count = ChatSession.query.filter_by(status='pending_sales').count()
+            pending_chat_count = ChatSession.query.filter_by(
+                status='pending_sales'
+            ).count()
         else:
             pending_chat_count = 0
+
         return {'pending_chat_count': pending_chat_count}
 
     @app.route('/')
@@ -127,18 +148,29 @@ def create_app(config_class=Config):
 
     @app.route('/about')
     def about():
-        from app.models import SolarPackage
-        return __import__('flask').render_template('landing_page/about.html')
+        return __import__('flask').render_template(
+            'landing_page/about.html'
+        )
 
     @app.route('/contact', methods=['GET', 'POST'])
     def contact():
-        from flask import request as _req, flash as _flash, redirect as _redir, url_for as _url
-        if _req.method == 'POST':
-            # The message is not stored yet; wire this to email or a model when ready.
-            _flash('Thanks, we have your message and will reply soon.', 'success')
-            return _redir(_url('contact'))
-        return __import__('flask').render_template('landing_page/contact-us.html')
+        from flask import (
+            request as _req,
+            flash as _flash,
+            redirect as _redir,
+            url_for as _url
+        )
 
+        if _req.method == 'POST':
+            _flash(
+                'Thanks, we have your message and will reply soon.',
+                'success'
+            )
+            return _redir(_url('contact'))
+
+        return __import__('flask').render_template(
+            'landing_page/contact-us.html'
+        )
 
     @app.route('/packages')
     def packages():
@@ -169,14 +201,68 @@ def upgrade_legacy_schema():
     inspector = inspect(db.engine)
     tables = inspector.get_table_names()
 
-    # =========================================================
-    # Module 23: Notification metadata compatibility check
-    # =========================================================
+    # Notification metadata compatibility
     if 'notifications' not in tables:
-        db.session.execute(
-            db.text(
-                """
-                CREATE TABLE notifications (
+        db.session.execute(db.text("""
+            CREATE TABLE notifications (
+                id INTEGER PRIMARY KEY,
+                user_id INTEGER,
+                customer_id INTEGER,
+                title VARCHAR(150) NOT NULL,
+                message TEXT NOT NULL,
+                is_read BOOLEAN NOT NULL DEFAULT 0,
+                category VARCHAR(40) DEFAULT 'general',
+                channel VARCHAR(30) DEFAULT 'Dashboard',
+                event_type VARCHAR(80) DEFAULT 'General',
+                link VARCHAR(255),
+                read_at DATETIME,
+                created_at DATETIME
+            )
+        """))
+        db.session.commit()
+
+    else:
+        columns = {
+            c['name']
+            for c in inspector.get_columns('notifications')
+        }
+
+        notification_columns = {
+            'customer_id': 'INTEGER',
+            'category': "VARCHAR(40) DEFAULT 'general'",
+            'channel': "VARCHAR(30) DEFAULT 'Dashboard'",
+            'event_type': "VARCHAR(80) DEFAULT 'General'",
+            'link': 'VARCHAR(255)',
+            'read_at': 'DATETIME',
+        }
+
+        for column_name, column_definition in notification_columns.items():
+            if column_name not in columns:
+                db.session.execute(
+                    db.text(
+                        f'ALTER TABLE notifications ADD COLUMN '
+                        f'{column_name} {column_definition}'
+                    )
+                )
+
+        db.session.commit()
+
+    # SQLite-only notification migration
+    if db.engine.dialect.name == 'sqlite' and 'notifications' in tables:
+        info = db.session.execute(
+            db.text('PRAGMA table_info(notifications)')
+        ).fetchall()
+
+        user_id_info = next(
+            (row for row in info if row[1] == 'user_id'),
+            None
+        )
+
+        if user_id_info and user_id_info[3] == 1:
+            db.session.execute(db.text('PRAGMA foreign_keys=OFF'))
+
+            db.session.execute(db.text("""
+                CREATE TABLE IF NOT EXISTS notifications_new (
                     id INTEGER PRIMARY KEY,
                     user_id INTEGER,
                     customer_id INTEGER,
@@ -190,138 +276,174 @@ def upgrade_legacy_schema():
                     read_at DATETIME,
                     created_at DATETIME
                 )
-                """
-            )
-        )
-        db.session.commit()
-    else:
-        columns = {c['name'] for c in inspector.get_columns('notifications')}
-        notification_columns = {
-            'customer_id': 'INTEGER',
-            'category': "VARCHAR(40) DEFAULT 'general'",
-            'channel': "VARCHAR(30) DEFAULT 'Dashboard'",
-            'event_type': "VARCHAR(80) DEFAULT 'General'",
-            'link': 'VARCHAR(255)',
-            'read_at': 'DATETIME',
-        }
-        for column_name, column_definition in notification_columns.items():
-            if column_name not in columns:
-                db.session.execute(
-                    db.text(
-                        f'ALTER TABLE notifications ADD COLUMN {column_name} {column_definition}'
-                    )
-                )
-        db.session.commit()
+            """))
 
-    # Existing SQLite installations may have the old Module 23 notifications
-    # schema where user_id was NOT NULL. Rebuild it once so customer_id can be
-    # used safely for customer accounts.
-    if db.engine.dialect.name == 'sqlite' and 'notifications' in tables:
-        info = db.session.execute(db.text('PRAGMA table_info(notifications)')).fetchall()
-        user_id_info = next((row for row in info if row[1] == 'user_id'), None)
-        if user_id_info and user_id_info[3] == 1:
-            db.session.execute(db.text('PRAGMA foreign_keys=OFF'))
-            db.session.execute(db.text('''CREATE TABLE IF NOT EXISTS notifications_new (
-                id INTEGER PRIMARY KEY, user_id INTEGER, customer_id INTEGER,
-                title VARCHAR(150) NOT NULL, message TEXT NOT NULL,
-                is_read BOOLEAN NOT NULL DEFAULT 0, category VARCHAR(40) DEFAULT 'general',
-                channel VARCHAR(30) DEFAULT 'Dashboard', event_type VARCHAR(80) DEFAULT 'General',
-                link VARCHAR(255), read_at DATETIME, created_at DATETIME
-            )'''))
-            db.session.execute(db.text('''INSERT OR IGNORE INTO notifications_new
-                (id,user_id,title,message,is_read,category,channel,event_type,link,read_at,created_at)
-                SELECT id,user_id,title,message,is_read,category,channel,event_type,link,read_at,created_at
-                FROM notifications'''))
+            db.session.execute(db.text("""
+                INSERT OR IGNORE INTO notifications_new
+                (id,user_id,title,message,is_read,category,channel,
+                 event_type,link,read_at,created_at)
+                SELECT id,user_id,title,message,is_read,category,channel,
+                       event_type,link,read_at,created_at
+                FROM notifications
+            """))
+
             db.session.execute(db.text('DROP TABLE notifications'))
-            db.session.execute(db.text('ALTER TABLE notifications_new RENAME TO notifications'))
+            db.session.execute(db.text(
+                'ALTER TABLE notifications_new RENAME TO notifications'
+            ))
             db.session.execute(db.text('PRAGMA foreign_keys=ON'))
-            db.session.execute(db.text('''UPDATE notifications
+
+            db.session.execute(db.text("""
+                UPDATE notifications
                 SET customer_id = user_id, user_id = NULL
                 WHERE user_id IS NOT NULL
-                  AND EXISTS (SELECT 1 FROM customers c WHERE c.id = notifications.user_id)
-                  AND NOT EXISTS (SELECT 1 FROM users u WHERE u.id = notifications.user_id)'''))
+                  AND EXISTS (
+                      SELECT 1 FROM customers c
+                      WHERE c.id = notifications.user_id
+                  )
+                  AND NOT EXISTS (
+                      SELECT 1 FROM users u
+                      WHERE u.id = notifications.user_id
+                  )
+            """))
+
             db.session.commit()
 
-    # =========================================================
-    # Maintenance requests table check
-    # =========================================================
+    # Maintenance requests table
     if 'maintenance_requests' in tables:
-        columns = {c['name'] for c in inspector.get_columns('maintenance_requests')}
-        if db.engine.dialect.name == 'sqlite' and ('customer_id' not in columns or 'assigned_to' not in columns or 'scheduled_visit' not in columns or 'resolution_notes' not in columns):
+        columns = {
+            c['name']
+            for c in inspector.get_columns('maintenance_requests')
+        }
+
+        if db.engine.dialect.name == 'sqlite' and (
+            'customer_id' not in columns
+            or 'assigned_to' not in columns
+            or 'scheduled_visit' not in columns
+            or 'resolution_notes' not in columns
+        ):
             db.session.execute(db.text('PRAGMA foreign_keys=OFF'))
-            db.session.execute(db.text('''CREATE TABLE IF NOT EXISTS maintenance_requests_new (
-                id INTEGER PRIMARY KEY, customer_id INTEGER, user_id INTEGER,
-                customer_name VARCHAR(120) NOT NULL, service_type VARCHAR(100) NOT NULL,
-                issue_description TEXT NOT NULL, status VARCHAR(30) NOT NULL DEFAULT 'Request Submitted',
-                assigned_to VARCHAR(120), scheduled_visit DATETIME, resolution_notes TEXT, created_at DATETIME
-            )'''))
-            existing = ','.join([c for c in ['id','user_id','customer_name','service_type','issue_description','status','created_at'] if c in columns])
-            db.session.execute(db.text(f'''INSERT OR IGNORE INTO maintenance_requests_new
-                ({existing}) SELECT {existing} FROM maintenance_requests'''))
-            db.session.execute(db.text('DROP TABLE maintenance_requests'))
-            db.session.execute(db.text('ALTER TABLE maintenance_requests_new RENAME TO maintenance_requests'))
+
+            db.session.execute(db.text("""
+                CREATE TABLE IF NOT EXISTS maintenance_requests_new (
+                    id INTEGER PRIMARY KEY,
+                    customer_id INTEGER,
+                    user_id INTEGER,
+                    customer_name VARCHAR(120) NOT NULL,
+                    service_type VARCHAR(100) NOT NULL,
+                    issue_description TEXT NOT NULL,
+                    status VARCHAR(30) NOT NULL DEFAULT 'Request Submitted',
+                    assigned_to VARCHAR(120),
+                    scheduled_visit DATETIME,
+                    resolution_notes TEXT,
+                    created_at DATETIME
+                )
+            """))
+
+            existing = ','.join([
+                c for c in [
+                    'id', 'user_id', 'customer_name',
+                    'service_type', 'issue_description',
+                    'status', 'created_at'
+                ]
+                if c in columns
+            ])
+
+            db.session.execute(db.text(f"""
+                INSERT OR IGNORE INTO maintenance_requests_new
+                ({existing})
+                SELECT {existing}
+                FROM maintenance_requests
+            """))
+
+            db.session.execute(db.text(
+                'DROP TABLE maintenance_requests'
+            ))
+
+            db.session.execute(db.text(
+                'ALTER TABLE maintenance_requests_new '
+                'RENAME TO maintenance_requests'
+            ))
+
             db.session.execute(db.text('PRAGMA foreign_keys=ON'))
             db.session.commit()
+
         else:
             if 'customer_id' not in columns:
-                db.session.execute(db.text('ALTER TABLE maintenance_requests ADD COLUMN customer_id INTEGER'))
+                db.session.execute(db.text(
+                    'ALTER TABLE maintenance_requests '
+                    'ADD COLUMN customer_id INTEGER'
+                ))
+
             if 'assigned_to' not in columns:
-                db.session.execute(db.text('ALTER TABLE maintenance_requests ADD COLUMN assigned_to VARCHAR(120)'))
+                db.session.execute(db.text(
+                    'ALTER TABLE maintenance_requests '
+                    'ADD COLUMN assigned_to VARCHAR(120)'
+                ))
+
             if 'scheduled_visit' not in columns:
-                db.session.execute(db.text('ALTER TABLE maintenance_requests ADD COLUMN scheduled_visit DATETIME'))
+                db.session.execute(db.text(
+                    'ALTER TABLE maintenance_requests '
+                    'ADD COLUMN scheduled_visit DATETIME'
+                ))
+
             if 'resolution_notes' not in columns:
-                db.session.execute(db.text('ALTER TABLE maintenance_requests ADD COLUMN resolution_notes TEXT'))
+                db.session.execute(db.text(
+                    'ALTER TABLE maintenance_requests '
+                    'ADD COLUMN resolution_notes TEXT'
+                ))
+
             db.session.commit()
 
-    # =========================================================
-    # Module 22: Complaint table compatibility check
-    # =========================================================
+    # Complaint table
     if 'complaints' not in tables:
-        db.session.execute(
-            db.text(
-                """
-                CREATE TABLE complaints (
-                    id INTEGER PRIMARY KEY,
-                    customer_id INTEGER NOT NULL,
-                    complaint_number VARCHAR(40) NOT NULL UNIQUE,
-                    category VARCHAR(60) NOT NULL,
-                    subject VARCHAR(150) NOT NULL,
-                    description TEXT NOT NULL,
-                    status VARCHAR(30) NOT NULL DEFAULT 'Submitted',
-                    admin_response TEXT,
-                    created_at DATETIME NOT NULL,
-                    updated_at DATETIME NOT NULL,
-                    FOREIGN KEY(customer_id) REFERENCES customers(id)
-                )
-                """
+        db.session.execute(db.text("""
+            CREATE TABLE complaints (
+                id INTEGER PRIMARY KEY,
+                customer_id INTEGER NOT NULL,
+                complaint_number VARCHAR(40) NOT NULL UNIQUE,
+                category VARCHAR(60) NOT NULL,
+                subject VARCHAR(150) NOT NULL,
+                description TEXT NOT NULL,
+                status VARCHAR(30) NOT NULL DEFAULT 'Submitted',
+                admin_response TEXT,
+                created_at DATETIME NOT NULL,
+                updated_at DATETIME NOT NULL,
+                FOREIGN KEY(customer_id) REFERENCES customers(id)
             )
-        )
+        """))
+
         db.session.commit()
+
     else:
-        columns = {c['name'] for c in inspector.get_columns('complaints')}
-        complaint_columns = {
-            'complaint_number': "VARCHAR(40)",
-            'category': "VARCHAR(60)",
-            'subject': "VARCHAR(150)",
-            'description': "TEXT",
-            'status': "VARCHAR(30) DEFAULT 'Submitted'",
-            'admin_response': "TEXT",
-            'created_at': "DATETIME",
-            'updated_at': "DATETIME",
+        columns = {
+            c['name']
+            for c in inspector.get_columns('complaints')
         }
+
+        complaint_columns = {
+            'complaint_number': 'VARCHAR(40)',
+            'category': 'VARCHAR(60)',
+            'subject': 'VARCHAR(150)',
+            'description': 'TEXT',
+            'status': "VARCHAR(30) DEFAULT 'Submitted'",
+            'admin_response': 'TEXT',
+            'created_at': 'DATETIME',
+            'updated_at': 'DATETIME',
+        }
+
         for column_name, column_definition in complaint_columns.items():
             if column_name not in columns:
                 db.session.execute(
                     db.text(
-                        f'ALTER TABLE complaints '
-                        f'ADD COLUMN {column_name} {column_definition}'
+                        f'ALTER TABLE complaints ADD COLUMN '
+                        f'{column_name} {column_definition}'
                     )
                 )
+
         db.session.commit()
 
-    # =========================================================
-    # Solar packages foreign key migration check
-    # =========================================================
+    # Solar packages foreign key migration
     if 'solar_packages' in tables:
         columns = {
             c['name']
@@ -329,17 +451,13 @@ def upgrade_legacy_schema():
         }
 
         if 'system_type_id' not in columns:
-            db.session.execute(
-                db.text(
-                    'ALTER TABLE solar_packages '
-                    'ADD COLUMN system_type_id INTEGER'
-                )
-            )
+            db.session.execute(db.text(
+                'ALTER TABLE solar_packages '
+                'ADD COLUMN system_type_id INTEGER'
+            ))
             db.session.commit()
 
-    # =========================================================
-    # Survey table compatibility migration
-    # =========================================================
+    # Survey table migration
     if 'surveys' in tables:
         columns = {
             c['name']
@@ -347,26 +465,18 @@ def upgrade_legacy_schema():
         }
 
         if 'started_at' not in columns:
-            db.session.execute(
-                db.text(
-                    'ALTER TABLE surveys '
-                    'ADD COLUMN started_at DATETIME'
-                )
-            )
+            db.session.execute(db.text(
+                'ALTER TABLE surveys ADD COLUMN started_at DATETIME'
+            ))
 
         if 'completed_at' not in columns:
-            db.session.execute(
-                db.text(
-                    'ALTER TABLE surveys '
-                    'ADD COLUMN completed_at DATETIME'
-                )
-            )
+            db.session.execute(db.text(
+                'ALTER TABLE surveys ADD COLUMN completed_at DATETIME'
+            ))
 
         db.session.commit()
 
-    # =========================================================
-    # Quotation table compatibility migration
-    # =========================================================
+    # Quotation table migration
     if 'quotations' in tables:
         columns = {
             c['name']
@@ -376,19 +486,15 @@ def upgrade_legacy_schema():
         quotation_columns = {
             'decision_reason': 'TEXT',
             'decision_at': 'DATETIME',
-
             'revision_requested': 'BOOLEAN DEFAULT 0',
             'revision_status': "VARCHAR(30) DEFAULT ''",
             'revision_reason': "TEXT DEFAULT ''",
-
             'requested_system_capacity_kw': 'FLOAT',
             'requested_system_type': 'VARCHAR(30)',
             'requested_equipment_cost': 'FLOAT',
             'requested_installation_cost': 'FLOAT',
-
             'sales_review_reason': "TEXT DEFAULT ''",
             'sales_review_at': 'DATETIME',
-
             'contract_generated': 'BOOLEAN DEFAULT 0',
             'contract_accepted': 'BOOLEAN DEFAULT 0',
             'contract_accepted_at': 'DATETIME'
@@ -396,12 +502,10 @@ def upgrade_legacy_schema():
 
         for column_name, column_definition in quotation_columns.items():
             if column_name not in columns:
-                db.session.execute(
-                    db.text(
-                        f'ALTER TABLE quotations '
-                        f'ADD COLUMN {column_name} {column_definition}'
-                    )
-                )
+                db.session.execute(db.text(
+                    f'ALTER TABLE quotations ADD COLUMN '
+                    f'{column_name} {column_definition}'
+                ))
 
         db.session.commit()
 
@@ -442,12 +546,16 @@ def seed_role_assignments():
 
 
 def seed_data():
-    from app.models import SolarPackage, Inventory, User, SystemType, MaintenancePlan
+    from app.models import (
+        SolarPackage,
+        Inventory,
+        User,
+        SystemType,
+        MaintenancePlan
+    )
     from werkzeug.security import generate_password_hash
 
-    # =========================================================
-    # 1. Seed System Types first
-    # =========================================================
+    # Seed System Types
     if SystemType.query.count() == 0:
         db.session.add_all([
             SystemType(
@@ -479,10 +587,7 @@ def seed_data():
             )
         ])
 
-    
-    # =========================================================
-    # 5. Seed Annual Maintenance Contract plans (Module 21)
-    # =========================================================
+    # Seed Maintenance Plans
     if MaintenancePlan.query.count() == 0:
         db.session.add_all([
             MaintenancePlan(
@@ -518,9 +623,7 @@ def seed_data():
     hybrid = SystemType.query.filter_by(name='Hybrid').first()
     off_grid = SystemType.query.filter_by(name='Off-Grid').first()
 
-    # =========================================================
-    # 2. Seed Solar Packages using system_type_id
-    # =========================================================
+    # Seed Solar Packages
     if SolarPackage.query.count() == 0:
         db.session.add_all([
             SolarPackage(
@@ -602,9 +705,7 @@ def seed_data():
             ),
         ])
 
-    # =========================================================
-    # 3. Seed Inventory
-    # =========================================================
+    # Seed Inventory
     if Inventory.query.count() == 0:
         db.session.add_all([
             Inventory(
@@ -649,9 +750,7 @@ def seed_data():
             ),
         ])
 
-    # =========================================================
-    # 4. Seed Administrator User
-    # =========================================================
+    # Seed Administrator User
     admin = User.query.filter_by(
         email='admin@solarease.pk'
     ).first()

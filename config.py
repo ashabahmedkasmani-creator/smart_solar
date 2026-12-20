@@ -1,11 +1,9 @@
-
 import os
 from dotenv import load_dotenv
 
 BASE_DIR = os.path.abspath(os.path.dirname(__file__))
 load_dotenv(os.path.join(BASE_DIR, '.env'))
 
-# Instance folder: Vercel uses writable /tmp; local PC uses project folder
 if os.getenv('VERCEL') == '1':
     INSTANCE_DIR = '/tmp/instance'
 else:
@@ -13,7 +11,6 @@ else:
 
 os.makedirs(INSTANCE_DIR, exist_ok=True)
 
-# SQLite database path
 DB_PATH = os.path.join(INSTANCE_DIR, 'solarease.db').replace('\\', '/')
 
 class Config:
