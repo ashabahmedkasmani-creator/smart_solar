@@ -1,0 +1,454 @@
+{% extends 'admin/layout/admin_base.html' %}
+
+{% block title %}
+Engineer Dashboard
+{% endblock %}
+
+{% block page_heading %}
+Engineer Dashboard
+{% endblock %}
+
+{% block dashboard_content %}
+
+<div class="space-y-6">
+
+    <!-- Stats -->
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+
+        <div class="dashboard-dark-card">
+            <p class="text-[10px] text-slate-400 uppercase font-bold">
+                Assigned Surveys
+            </p>
+
+            <p class="text-2xl font-extrabold text-purple-700 mt-2">
+                {{ my_surveys|length }}
+            </p>
+        </div>
+
+        <div class="dashboard-dark-card">
+            <p class="text-[10px] text-slate-400 uppercase font-bold">
+                In Progress
+            </p>
+
+            <p class="text-2xl font-extrabold text-blue-700 mt-2">
+                {{ my_surveys|selectattr('status', 'equalto', 2)|list|length }}
+            </p>
+        </div>
+
+        <div class="dashboard-dark-card">
+            <p class="text-[10px] text-slate-400 uppercase font-bold">
+                Completed
+            </p>
+
+            <p class="text-2xl font-extrabold text-green-700 mt-2">
+                {{ completed|length }}
+            </p>
+        </div>
+
+    </div>
+
+
+    <!-- My Assignments -->
+
+    <div class="dashboard-dark-card">
+
+        <div class="flex justify-between items-center mb-4">
+
+            <div>
+                <h3 class="font-bold text-slate-900">
+                    My Assigned Site Surveys
+                </h3>
+
+                <p class="text-xs text-slate-500">
+                    Start button becomes available 10 minutes before appointment.
+                </p>
+            </div>
+
+        </div>
+
+
+        <div class="space-y-4">
+
+            {% for s in my_surveys %}
+
+            <div class="border border-slate-200 rounded-xl p-5">
+
+                <div class="flex flex-col md:flex-row justify-between gap-4">
+
+                    <div>
+
+                        <div class="flex items-center gap-2">
+
+                            <strong>
+                                SUR-{{ s.id }}
+                            </strong>
+
+                            {% if s.status == 1 %}
+
+                                <span class="px-2 py-1 text-[10px] rounded-full bg-green-100 text-green-700">
+                                    Scheduled
+                                </span>
+
+                            {% elif s.status == 2 %}
+
+                                <span class="px-2 py-1 text-[10px] rounded-full bg-blue-100 text-blue-700">
+                                    In Progress
+                                </span>
+
+                            {% elif s.status == 3 %}
+
+                                <span class="px-2 py-1 text-[10px] rounded-full bg-slate-100 text-slate-700">
+                                    Completed
+                                </span>
+
+                            {% endif %}
+
+                        </div>
+
+                        <p class="text-sm font-semibold mt-2">
+                            {{ s.customer_name }}
+                        </p>
+
+                        <p class="text-xs text-slate-500">
+                            {{ s.address }}
+                        </p>
+
+                    </div>
+
+
+                    <div class="text-sm">
+
+                        <p>
+                            <strong>Date:</strong>
+                            {{ s.preferred_date }}
+                        </p>
+
+                        <p>
+                            <strong>Time:</strong>
+                            {{ s.preferred_time }}
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                {% if s.status == 1 %}
+
+                <div
+                    class="mt-4"
+                    data-appointment="{{ s.preferred_date }}|{{ s.preferred_time }}"
+                >
+
+                    <form
+                        method="POST"
+                        action="{{ url_for('surveys.start_survey', survey_id=s.id) }}"
+                    >
+
+                        <button
+                            type="submit"
+                            class="dashboard-action start-btn"
+                            disabled
+                        >
+                            Start Survey
+                        </button>
+
+                    </form>
+
+                    <p class="start-message text-xs text-slate-500 mt-2">
+                        Checking appointment time...
+                    </p>
+
+                </div>
+
+                {% elif s.status == 2 %}
+
+                <div class="mt-5">
+
+                    <form
+                        method="POST"
+                        action="{{ url_for('surveys.complete_survey', survey_id=s.id) }}"
+                        enctype="multipart/form-data"
+                        class="space-y-4"
+                    >
+
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+
+                            <div>
+
+                                <label class="text-xs font-bold">
+                                    Roof Area
+                                </label>
+
+                                <input
+                                    class="dashboard-input"
+                                    type="number"
+                                    step="0.1"
+                                    name="roof_area"
+                                    value="{{ s.roof_area or '' }}"
+                                    required
+                                >
+
+                            </div>
+
+
+                            <div>
+
+                                <label class="text-xs font-bold">
+                                    Recommended System kW
+                                </label>
+
+                                <input
+                                    class="dashboard-input"
+                                    type="number"
+                                    step="0.1"
+                                    name="recommended_kw"
+                                    value="{{ s.recommended_kw or '' }}"
+                                    required
+                                >
+
+                            </div>
+
+
+                            <div>
+
+                                <label class="text-xs font-bold">
+                                    Roof Direction
+                                </label>
+
+                                <select
+                                    name="roof_direction"
+                                    class="dashboard-input"
+                                >
+                                    <option>North</option>
+                                    <option>South</option>
+                                    <option>East</option>
+                                    <option>West</option>
+                                    <option>North-East</option>
+                                    <option>North-West</option>
+                                    <option>South-East</option>
+                                    <option>South-West</option>
+                                </select>
+
+                            </div>
+
+
+                            <div>
+
+                                <label class="text-xs font-bold">
+                                    Shading
+                                </label>
+
+                                <select
+                                    name="shading"
+                                    class="dashboard-input"
+                                >
+                                    <option>No major shading</option>
+                                    <option>Low</option>
+                                    <option>Medium</option>
+                                    <option>High</option>
+                                </select>
+
+                            </div>
+
+                        </div>
+
+
+                        <div>
+
+                            <label class="text-xs font-bold">
+                                Technical Notes
+                            </label>
+
+                            <textarea
+                                name="report_notes"
+                                rows="4"
+                                class="dashboard-input"
+                                placeholder="Enter technical site observations..."
+                            ></textarea>
+
+                        </div>
+
+
+                        <div>
+
+                            <label class="text-xs font-bold">
+                                Site / Roof / Meter Photos
+                            </label>
+
+                            <input
+                                type="file"
+                                name="survey_images"
+                                multiple
+                                accept="image/*"
+                                class="dashboard-input"
+                            >
+
+                        </div>
+
+
+                        <button
+                            type="submit"
+                            class="dashboard-action"
+                        >
+                            End Survey & Submit Report
+                        </button>
+
+                    </form>
+
+                </div>
+
+                {% elif s.status == 3 %}
+
+                <div class="mt-4 p-4 bg-green-50 rounded-lg">
+
+                    <p class="text-sm font-bold text-green-800">
+                        Survey Completed
+                    </p>
+
+                    <p class="text-xs text-green-700 mt-1">
+                        Technical report has been submitted to Admin.
+                    </p>
+
+                </div>
+
+                {% endif %}
+
+            </div>
+
+            {% else %}
+
+            <p class="text-sm text-slate-400">
+                No surveys assigned to you yet.
+            </p>
+
+            {% endfor %}
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<script>
+
+function appointmentStart(dateString, timeString) {
+
+    const date = new Date(dateString + "T00:00:00");
+
+    const text = (timeString || "").toLowerCase();
+
+    let hour = null;
+
+    if (
+        text.includes("09:00") ||
+        text.includes("morning")
+    ) {
+        hour = 9;
+    }
+
+    else if (
+        text.includes("12:00") ||
+        text.includes("afternoon")
+    ) {
+        hour = 12;
+    }
+
+    else if (
+        text.includes("03:00") ||
+        text.includes("15:00") ||
+        text.includes("evening")
+    ) {
+        hour = 15;
+    }
+
+    if (hour === null) {
+        return null;
+    }
+
+    date.setHours(hour, 0, 0, 0);
+
+    return date;
+}
+
+
+document.querySelectorAll(
+    "[data-appointment]"
+).forEach(function(box) {
+
+    const value =
+        box.dataset.appointment.split("|");
+
+    const appointment =
+        appointmentStart(
+            value[0],
+            value[1]
+        );
+
+    const button =
+        box.querySelector(".start-btn");
+
+    const message =
+        box.querySelector(".start-message");
+
+    if (!appointment) {
+        message.textContent =
+            "Invalid appointment time.";
+
+        return;
+    }
+
+
+    function updateButton() {
+
+        const now = new Date();
+
+        const enableAt =
+            new Date(
+                appointment.getTime()
+                - (10 * 60 * 1000)
+            );
+
+
+        if (now >= enableAt) {
+
+            button.disabled = false;
+
+            message.textContent =
+                "Survey is ready to start.";
+
+        } else {
+
+            button.disabled = true;
+
+            const diff =
+                enableAt.getTime()
+                - now.getTime();
+
+            const minutes =
+                Math.ceil(
+                    diff / 60000
+                );
+
+            message.textContent =
+                "Start available in approximately "
+                + minutes
+                + " minute(s).";
+
+        }
+
+    }
+
+    updateButton();
+
+    setInterval(
+        updateButton,
+        30000
+    );
+
+});
+
+</script>
+
+{% endblock %}

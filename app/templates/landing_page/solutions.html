@@ -1,0 +1,48 @@
+{% extends 'landing_page/layout/master.html' %}
+{% block web_title %}Solutions{% endblock %}
+{% block landing_content %}
+<section class="se-page-hero">
+  <div class="se-wrap">
+    <div class="se-crumbs"><a href="{{ url_for('index') }}">Home</a> / Solutions</div>
+    <h1 class="se-h1" style="font-size:clamp(32px,4.4vw,52px)">Solar systems for how you actually use power</h1>
+    <p class="se-lead">Three types of system cover almost every home and business. Here is what each one does and who it suits.</p>
+  </div>
+</section>
+<section class="se-section-tight">
+  <div class="se-wrap se-grid se-g3">
+    <article class="se-glass se-card" id="on-grid">
+      <div class="se-ico"><i class="fa-solid fa-plug"></i></div>
+      <h2 class="se-h3">On-grid</h2>
+      <p>Connected to the grid with no batteries. Daytime solar covers what you use, and with net-metering any extra goes back to the grid.</p>
+      <ul><li><i class="fa-solid fa-check"></i>Lowest upfront cost</li><li><i class="fa-solid fa-check"></i>Best for steady daytime use</li><li><i class="fa-solid fa-check"></i>Does not run during a grid outage</li></ul>
+    </article>
+    <article class="se-glass se-card" id="hybrid">
+      <div class="se-ico"><i class="fa-solid fa-battery-three-quarters"></i></div>
+      <h2 class="se-h3">Hybrid</h2>
+      <p>Grid-connected with batteries. It keeps chosen circuits running when the power goes and uses stored solar in the evening.</p>
+      <ul><li><i class="fa-solid fa-check"></i>Backup during load-shedding</li><li><i class="fa-solid fa-check"></i>Uses solar after sunset</li><li><i class="fa-solid fa-check"></i>Higher cost because of batteries</li></ul>
+    </article>
+    <article class="se-glass se-card" id="off-grid">
+      <div class="se-ico"><i class="fa-solid fa-tower-cell"></i></div>
+      <h2 class="se-h3">Off-grid</h2>
+      <p>No grid connection at all. Panels charge batteries and the batteries run the site, so they are sized carefully.</p>
+      <ul><li><i class="fa-solid fa-check"></i>For farms, remote homes and sites</li><li><i class="fa-solid fa-check"></i>Fully independent of the grid</li><li><i class="fa-solid fa-check"></i>Needs the most careful sizing</li></ul>
+    </article>
+  </div>
+</section>
+<section class="se-section">
+  <div class="se-wrap">
+    <div class="se-head"><h2 class="se-h2">What is included</h2><p class="se-p">Whichever system you choose, the work around it is the same.</p></div>
+    <div class="se-grid se-g4">
+      <div class="se-glass se-card"><h3 class="se-h3">Site survey</h3><p>Roof, shading, wiring and usage checked in person.</p></div>
+      <div class="se-glass se-card"><h3 class="se-h3">Design and quotation</h3><p>Equipment, layout, price and warranties in writing.</p></div>
+      <div class="se-glass se-card"><h3 class="se-h3">Installation</h3><p>Mounting, wiring, testing and handover.</p></div>
+      <div class="se-glass se-card"><h3 class="se-h3">Aftercare</h3><p>Net-metering follow-up, maintenance plans and service visits.</p></div>
+    </div>
+  </div>
+</section>
+<section class="se-section-tight"><div class="se-wrap"><div class="se-glass se-cta">
+  <div><h2 class="se-h2">Not sure which one you need?</h2><p>Book a survey and we will recommend one based on your roof and your bills.</p></div>
+  <div style="display:flex;gap:12px;flex-wrap:wrap"><a class="se-btn se-btn-primary" href="{{ url_for('surveys.index') }}">Book a free survey</a><a class="se-btn se-btn-ghost" href="{{ url_for('packages') }}">See packages</a></div>
+</div></div></section>
+{% endblock %}

@@ -1,0 +1,19 @@
+<aside class="sc-customer-sidebar">
+  <a class="sc-customer-brand" href="{{ url_for('customers.dashboard') }}"><span><i class="fa-solid fa-sun"></i></span><b>Smart Solar<small>Customer portal</small></b></a>
+  <div class="sc-sidebar-label">Your space</div>
+  <nav class="sc-customer-nav">
+    {% set nav_items = [
+      ('customers.dashboard','fa-house','Overview'),
+      ('customers.view_projects','fa-diagram-project','My projects'),
+      ('quotations.list_quotations','fa-file-invoice','Quotations'),
+      ('quotations.calculator','fa-calculator','Load calculator'),
+      ('surveys.index','fa-calendar-check','Book a survey'),
+      ('installations.list_installations','fa-solar-panel','Installations'),
+      ('customers.profile','fa-user','Profile settings')
+    ] %}
+    {% for endpoint, ico, label in nav_items %}
+      <a href="{{ url_for(endpoint) }}" class="{{ 'active' if request.endpoint == endpoint else '' }}"><i class="fa-solid {{ ico }}"></i><span>{{ label }}</span>{% if request.endpoint == endpoint %}<i class="fa-solid fa-arrow-right sc-nav-current"></i>{% endif %}</a>
+    {% endfor %}
+  </nav>
+  <div class="sc-sidebar-bottom"><div class="sc-support-card"><i class="fa-solid fa-headset"></i><b>Need a hand?</b><small>Our team is here to help.</small><a href="{{ url_for('contact') }}">Contact support</a></div><a class="sc-sidebar-logout" href="{{ url_for('auth.logout') }}"><i class="fa-solid fa-arrow-right-from-bracket"></i> Sign out</a></div>
+</aside>

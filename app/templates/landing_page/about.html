@@ -1,0 +1,40 @@
+{% extends 'landing_page/layout/master.html' %}
+{% block web_title %}About us{% endblock %}
+{% block landing_content %}
+<section class="se-page-hero">
+  <div class="se-wrap">
+    <div class="se-crumbs"><a href="{{ url_for('index') }}">Home</a> / About us</div>
+    <h1 class="se-h1" style="font-size:clamp(32px,4.4vw,52px)">We make going solar less confusing</h1>
+    <p class="se-lead">Smart Solar designs, installs and services solar systems for homes and businesses in Pakistan. We handle the engineering, the equipment, the paperwork and the follow-up, so you deal with one team.</p>
+  </div>
+</section>
+<section class="se-section-tight">
+  <div class="se-wrap se-split">
+    <div class="se-split-img" style="background-image:url('{{ url_for('static', filename='img/solar-rooftop-reference.jpg') }}')" role="img" aria-label="Solar panels on a rooftop"></div>
+    <div>
+      <h2 class="se-h2">How we work</h2>
+      <p class="se-p">Every job starts with a visit, because the right system depends on your roof, your wiring and how you use power. We put the recommendation and the price in writing, install it ourselves, and stay available afterwards.</p>
+      <ul class="se-list">
+        <li><i class="fa-solid fa-check"></i>Honest sizing, based on your bills and your roof</li>
+        <li><i class="fa-solid fa-check"></i>Equipment and warranties listed in your quotation</li>
+        <li><i class="fa-solid fa-check"></i>Progress, payments and documents in your dashboard</li>
+        <li><i class="fa-solid fa-check"></i>Maintenance plans and service visits after handover</li>
+      </ul>
+    </div>
+  </div>
+</section>
+<section class="se-section">
+  <div class="se-wrap">
+    <div class="se-head"><h2 class="se-h2">What we care about</h2></div>
+    <div class="se-grid se-g3">
+      <div class="se-glass se-card"><h3 class="se-h3">Clarity</h3><p>You should understand what you are buying, what it costs and what it will save before you agree.</p></div>
+      <div class="se-glass se-card"><h3 class="se-h3">Quality work</h3><p>Good mounting, tidy cabling and proper testing matter more than the logo on the panel.</p></div>
+      <div class="se-glass se-card"><h3 class="se-h3">Being around later</h3><p>A solar system lasts decades. We keep records and answer when something needs attention.</p></div>
+    </div>
+  </div>
+</section>
+<section class="se-section-tight"><div class="se-wrap"><div class="se-glass se-cta">
+  <div><h2 class="se-h2">Let us look at your roof</h2><p>The survey is free and there is no obligation.</p></div>
+  <div style="display:flex;gap:12px;flex-wrap:wrap"><a class="se-btn se-btn-primary" href="{{ url_for('surveys.index') }}">Book a free survey</a><a class="se-btn se-btn-ghost" href="{{ url_for('contact') }}">Contact us</a></div>
+</div></div></section>
+{% endblock %}

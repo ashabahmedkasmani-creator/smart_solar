@@ -1,0 +1,22 @@
+{% extends 'landing_page/layout/master.html' %}
+{% block web_title %}Terms{% endblock %}
+{% block landing_content %}
+<section class="se-page-hero">
+  <div class="se-wrap">
+    <div class="se-crumbs"><a href="{{ url_for('index') }}">Home</a> / Terms</div>
+    <h1 class="se-h1" style="font-size:clamp(32px,4.4vw,52px)">Terms of use</h1>
+    <p class="se-lead">The basics of using this website and our services.</p>
+  </div>
+</section>
+<section class="se-section-tight"><div class="se-wrap se-prose">
+<h2>Using the site</h2>
+<p>You agree to give accurate information when you create an account or book a survey, and to keep your login details private.</p>
+<h2>Estimates and quotations</h2>
+<p>Figures from the website calculators are rough guides. Your written quotation, issued after a survey, is the document that sets price, equipment and warranty.</p>
+<h2>Payments and warranties</h2>
+<p>Payments follow the stages in your quotation. Equipment warranties are those given by the manufacturer and listed for your project.</p>
+<h2>Changes</h2>
+<p>We may update these terms from time to time. The version on this page is the current one.</p>
+<p class="se-note">This is a plain-language draft. Have it reviewed by a lawyer before you publish.</p>
+</div></section>
+{% endblock %}

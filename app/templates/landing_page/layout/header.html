@@ -1,0 +1,44 @@
+{% set ep = request.endpoint or '' %}
+<header class="se-header" id="navbar">
+  <div class="se-wrap">
+    <div class="se-bar se-glass">
+      <a class="se-brand" href="{{ url_for('index') }}" aria-label="Smart Solar home"><img class="se-logo-mark" src="{{ url_for('static', filename='img/logo/logo-mark.svg') }}" width="34" height="34" alt=""><span>Smart <b>Solar</b></span></a>
+
+      <nav class="se-nav" id="navLinks" aria-label="Main">
+        <a href="{{ url_for('solutions') }}" class="{{ 'on' if ep == 'solutions' }}">Solutions</a>
+        <a href="{{ url_for('monitoring') }}" class="{{ 'on' if ep == 'monitoring' }}">Monitoring</a>
+        <a href="{{ url_for('projects') }}" class="{{ 'on' if ep == 'projects' }}">Projects</a>
+        <a href="{{ url_for('locations') }}" class="{{ 'on' if ep in ('locations','city_page') }}">Locations</a>
+        <a href="{{ url_for('about') }}" class="{{ 'on' if ep == 'about' }}">About</a>
+        <a href="{{ url_for('contact') }}" class="{{ 'on' if ep == 'contact' }}">Contact us</a>
+      </nav>
+
+      <div class="se-header-actions">
+        {% if session.get('user_id') %}
+          <a class="se-round se-round-ghost" href="{{ url_for(dashboard_for(session.get('role'))) }}" title="My dashboard" aria-label="My dashboard">{{ session.get('user_name', 'U')[:1].upper() }}</a>
+        {% else %}
+          <a class="se-round se-round-ghost" href="{{ url_for('auth.login') }}" title="Log in" aria-label="Log in"><i class="fa-regular fa-user"></i></a>
+        {% endif %}
+        <a class="se-round se-round-solid" href="{{ url_for('quotations.calculator') }}" title="Solar calculator" aria-label="Solar calculator"><i class="fa-solid fa-calculator"></i></a>
+        <button class="se-toggle" id="navToggle" aria-label="Open menu"><i class="fa-solid fa-bars"></i></button>
+      </div>
+    </div>
+
+    <div id="navLinksMobile" class="se-mobile se-glass hidden">
+      <a href="{{ url_for('solutions') }}">Solutions</a>
+      <a href="{{ url_for('monitoring') }}">Monitoring</a>
+      <a href="{{ url_for('projects') }}">Projects</a>
+      <a href="{{ url_for('locations') }}">Locations</a>
+      <a href="{{ url_for('about') }}">About</a>
+      <a href="{{ url_for('faq') }}">FAQ</a>
+      <a href="{{ url_for('quotations.calculator') }}">Solar calculator</a>
+      <a href="{{ url_for('contact') }}">Contact us</a>
+      {% if session.get('user_id') %}
+        <a href="{{ url_for(dashboard_for(session.get('role'))) }}">My dashboard</a>
+      {% else %}
+        <a href="{{ url_for('auth.login') }}">Log in</a>
+        <a href="{{ url_for('auth.register') }}">Create an account</a>
+      {% endif %}
+    </div>
+  </div>
+</header>

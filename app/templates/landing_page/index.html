@@ -1,0 +1,198 @@
+{% extends 'landing_page/layout/master.html' %}
+{% block web_title %}Solar installation in Pakistan{% endblock %}
+
+{% block landing_content %}
+<div class="se-chip-row"><a class="se-chip" href="{{ url_for('quotations.calculator') }}">Size your system in 30 seconds <i class="fa-solid fa-angles-right"></i></a></div>
+<section class="se-hero">
+  <div class="se-wrap se-hero-grid">
+    <div>
+      <h1 class="se-h1">Solar for your home or business, from survey to service.</h1>
+      <p class="se-lead">We visit your property, design the system, install it, handle the net-metering paperwork and keep an eye on it afterwards. One team, start to finish.</p>
+      <div class="se-hero-actions">
+        <a class="se-btn se-btn-primary" href="{{ url_for('surveys.index') }}">Book a free survey</a>
+        <a class="se-btn se-btn-ghost" href="{{ url_for('quotations.calculator') }}">Estimate your system</a>
+      </div>
+      <div class="se-checks">
+        <span><i class="fa-solid fa-circle-check"></i> Free site survey</span>
+        <span><i class="fa-solid fa-circle-check"></i> Net-metering support</span>
+        <span><i class="fa-solid fa-circle-check"></i> After-sales service</span>
+      </div>
+    </div>
+    <div class="se-photo" style="background-image:url('{{ url_for('static', filename='img/solar-rooftop-reference.jpg') }}')" role="img" aria-label="Solar panels on a rooftop">
+      <div class="se-photo-note se-glass">
+        <span class="se-ico"><i class="fa-solid fa-bolt"></i></span>
+        <div><b>See your savings before you commit</b><span>Your quotation shows system size, equipment and cost up front.</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="se-strip">
+  <div class="se-wrap">
+    <div class="se-glass se-strip-in">
+      <div><b>On-grid, hybrid, off-grid</b><span>Matched to how you use power</span></div>
+      <div><b>Written quotation</b><span>Equipment and warranties listed</span></div>
+      <div><b>Track your project</b><span>Installation progress in your dashboard</span></div>
+      <div><b>Local support</b><span>Maintenance plans and service visits</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="se-section">
+  <div class="se-wrap">
+    <div class="se-head">
+      <h2 class="se-h2">How going solar works with us</h2>
+      <p class="se-p">Four stages, and you can follow each one from your dashboard.</p>
+    </div>
+    <div class="se-steps">
+      <div class="se-glass se-step"><h3 class="se-h3">Survey</h3><p>An engineer checks your roof, shading, electrical panel and monthly usage.</p></div>
+      <div class="se-glass se-step"><h3 class="se-h3">Quotation</h3><p>You get a system recommendation with equipment, warranty and price in writing.</p></div>
+      <div class="se-glass se-step"><h3 class="se-h3">Installation</h3><p>Our crew installs the system, tests it and walks you through how it works.</p></div>
+      <div class="se-glass se-step"><h3 class="se-h3">Support</h3><p>Net-metering follow-up, monitoring and maintenance after the system goes live.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="se-section" style="padding-top:20px">
+  <div class="se-wrap">
+    <div class="se-head-row">
+      <div class="se-head" style="margin:0">
+        <h2 class="se-h2">Pick the kind of system that fits</h2>
+        <p class="se-p">Not sure which is right? The survey answers that.</p>
+      </div>
+      <a class="se-btn se-btn-ghost se-btn-sm" href="{{ url_for('solutions') }}">Compare all systems</a>
+    </div>
+    <div class="se-grid se-g3">
+      <a class="se-glass se-card se-card-link" href="{{ url_for('solutions') }}#on-grid">
+        <div class="se-ico"><i class="fa-solid fa-plug"></i></div>
+        <h3 class="se-h3">On-grid</h3>
+        <p>Works alongside the grid with no batteries. The lowest cost way to cut your bill.</p>
+      </a>
+      <a class="se-glass se-card se-card-link" href="{{ url_for('solutions') }}#hybrid">
+        <div class="se-ico"><i class="fa-solid fa-battery-three-quarters"></i></div>
+        <h3 class="se-h3">Hybrid</h3>
+        <p>Solar plus batteries, so lights, fans and the fridge keep running when the power goes.</p>
+      </a>
+      <a class="se-glass se-card se-card-link" href="{{ url_for('solutions') }}#off-grid">
+        <div class="se-ico"><i class="fa-solid fa-tower-cell"></i></div>
+        <h3 class="se-h3">Off-grid</h3>
+        <p>Runs entirely on solar and batteries, for farms, remote sites and places with no connection.</p>
+      </a>
+    </div>
+  </div>
+</section>
+
+<section class="se-section">
+  <div class="se-wrap se-split">
+    <div class="se-split-img" style="background-image:url('{{ url_for('static', filename='img/solar-city-dusk.png') }}')" role="img" aria-label="City skyline at dusk"></div>
+    <div>
+      <h2 class="se-h2">Know how your system is doing</h2>
+      <p class="se-p">Once your system is running, you can see what it produces and whether anything looks off. If output drops, we find out early instead of at the next bill.</p>
+      <ul class="se-list">
+        <li><i class="fa-solid fa-check"></i>Production and usage in your customer dashboard</li>
+        <li><i class="fa-solid fa-check"></i>Warranty details and documents in one place</li>
+        <li><i class="fa-solid fa-check"></i>Raise a complaint or request a service visit online</li>
+      </ul>
+      <a class="se-more" href="{{ url_for('monitoring') }}">How monitoring works</a>
+    </div>
+  </div>
+</section>
+
+<section class="se-section" id="packages" style="padding-top:20px">
+  <div class="se-wrap">
+    <div class="se-head-row">
+      <div class="se-head" style="margin:0">
+        <h2 class="se-h2">Packages</h2>
+        <p class="se-p">Ready-made systems to start from. We adjust them after the survey.</p>
+      </div>
+      <a class="se-btn se-btn-ghost se-btn-sm" href="{{ url_for('packages') }}">See all packages</a>
+    </div>
+    <div class="se-grid se-g3">
+      {% for pkg in packages %}
+      <article class="se-glass se-card">
+        <span class="se-tag">{{ pkg.system_type }}</span>
+        <h3 class="se-h3" style="margin-top:14px">{{ pkg.name }}</h3>
+        <div class="se-price">Rs {{ "{:,.0f}".format(pkg.price) if pkg.price else 'On request' }}</div>
+        <ul>
+          <li><i class="fa-solid fa-check"></i>{{ pkg.panels_info }} panels</li>
+          <li><i class="fa-solid fa-check"></i>{{ pkg.inverter_info }} inverter</li>
+          <li><i class="fa-solid fa-check"></i>{{ pkg.warranty_years }}-year performance warranty</li>
+        </ul>
+        <a class="se-btn se-btn-ghost se-btn-sm" style="margin-top:22px" href="{{ url_for('surveys.index', package_id=pkg.id) if session.get('user_id') else url_for('auth.login') }}">{{ 'Choose and book a survey' if session.get('user_id') else 'Log in to book' }}</a>
+      </article>
+      {% else %}
+      <p class="se-glass se-card se-empty" style="grid-column:1/-1">Packages will appear here once they are added.</p>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="se-section" id="calculator" style="padding-top:20px">
+  <div class="se-wrap se-split">
+    <div>
+      <h2 class="se-h2">A quick idea of your system size</h2>
+      <p class="se-p">Move the slider to your average monthly bill. This is a rough guide. The full calculator and the survey give you real numbers.</p>
+      <a class="se-more" href="{{ url_for('quotations.calculator') }}">Open the full calculator</a>
+    </div>
+    <div class="se-glass se-calc">
+      <label for="billSlider">Average monthly electricity bill</label>
+      <div class="se-bill"><small>Rs</small><span id="billVal">35,000</span></div>
+      <input type="range" min="8000" max="120000" step="1000" value="35000" id="billSlider">
+      <div class="se-calc-res">
+        <div><small>Suggested size</small><b id="calcSystem">5.8 kW</b></div>
+        <div><small>Monthly bill reduction</small><b id="calcSavings">Rs 29,750</b></div>
+        <div><small>Rough payback</small><b id="calcPayback">5.2 years</b></div>
+        <div><small>Over 25 years</small><b id="calc25">Rs 8.9M</b></div>
+      </div>
+      <p class="se-note">Indicative only. Real results depend on your usage, roof, equipment and tariff.</p>
+    </div>
+  </div>
+</section>
+
+<section class="se-section" style="padding-top:20px">
+  <div class="se-wrap">
+    <div class="se-head">
+      <h2 class="se-h2">Where we work</h2>
+      <p class="se-p">City pages cover what is different about going solar where you live.</p>
+    </div>
+    <div class="se-cities">
+      {% for c in CITIES %}<a class="se-city" href="{{ url_for('city_page', slug=c.slug) }}">{{ c.name }}</a>{% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="se-section-tight">
+  <div class="se-wrap">
+    <div class="se-glass se-cta">
+      <div>
+        <h2 class="se-h2">Want to talk it through first?</h2>
+        <p>Call us or send a message and we will answer your questions, no commitment.</p>
+      </div>
+      <div style="display:flex;gap:12px;flex-wrap:wrap">
+        <a class="se-btn se-btn-primary" href="tel:{{ SITE.phone|replace(' ','') }}">Call {{ SITE.phone }}</a>
+        <a class="se-btn se-btn-ghost" href="{{ url_for('contact') }}">Send a message</a>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}
+
+{% block extra_scripts %}
+<script>
+  (function(){
+    var s=document.getElementById('billSlider'); if(!s) return;
+    function update(){
+      var bill=parseInt(s.value,10);
+      var save=Math.round(bill*0.85);
+      var kw=Math.max(3,Math.round((bill/6000)*10)/10);
+      var payback=((kw*300000)/(save*12)).toFixed(1);
+      document.getElementById('billVal').textContent=bill.toLocaleString();
+      document.getElementById('calcSystem').textContent=kw.toFixed(1)+' kW';
+      document.getElementById('calcSavings').textContent='Rs '+save.toLocaleString();
+      document.getElementById('calcPayback').textContent=payback+' years';
+      document.getElementById('calc25').textContent='Rs '+((save*12*25)/1000000).toFixed(1)+'M';
+    }
+    s.addEventListener('input',update); update();
+  })();
+</script>
+{% endblock %}

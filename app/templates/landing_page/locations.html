@@ -1,0 +1,22 @@
+{% extends 'landing_page/layout/master.html' %}
+{% block web_title %}Locations{% endblock %}
+{% block landing_content %}
+<section class="se-page-hero">
+  <div class="se-wrap">
+    <div class="se-crumbs"><a href="{{ url_for('index') }}">Home</a> / Locations</div>
+    <h1 class="se-h1" style="font-size:clamp(32px,4.4vw,52px)">Solar installation across Pakistan</h1>
+    <p class="se-lead">Conditions differ from city to city. Pick yours to see what we pay attention to.</p>
+  </div>
+</section>
+<section class="se-section-tight">
+  <div class="se-wrap se-grid se-g4">
+    {% for c in CITIES %}
+    <a class="se-glass se-card se-card-link" href="{{ url_for('city_page', slug=c.slug) }}">
+      <h2 class="se-h3">{{ c.name }}</h2>
+      <p>{{ c.summary }}</p>
+      <span class="se-more">View {{ c.name }}</span>
+    </a>
+    {% endfor %}
+  </div>
+</section>
+{% endblock %}

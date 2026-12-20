@@ -1,0 +1,19 @@
+{% extends 'landing_page/layout/master.html' %}
+{% block web_title %}FAQ{% endblock %}
+{% block landing_content %}
+<section class="se-page-hero">
+  <div class="se-wrap">
+    <div class="se-crumbs"><a href="{{ url_for('index') }}">Home</a> / FAQ</div>
+    <h1 class="se-h1" style="font-size:clamp(32px,4.4vw,52px)">Questions people ask before going solar</h1>
+    <p class="se-lead">Short answers. If yours is missing, ask us.</p>
+  </div>
+</section>
+<section class="se-section-tight">
+  <div class="se-wrap">
+    <div class="se-faq">
+      {% for q, a in faqs %}<details class="se-glass"><summary>{{ q }}</summary><p>{{ a }}</p></details>{% endfor %}
+    </div>
+    <p class="se-p" style="margin-top:28px">Still unsure? <a class="se-more" style="margin:0" href="{{ url_for('contact') }}">Send us a message</a></p>
+  </div>
+</section>
+{% endblock %}

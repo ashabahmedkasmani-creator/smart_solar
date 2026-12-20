@@ -1,0 +1,22 @@
+{% extends 'landing_page/layout/master.html' %}
+{% block web_title %}Privacy policy{% endblock %}
+{% block landing_content %}
+<section class="se-page-hero">
+  <div class="se-wrap">
+    <div class="se-crumbs"><a href="{{ url_for('index') }}">Home</a> / Privacy</div>
+    <h1 class="se-h1" style="font-size:clamp(32px,4.4vw,52px)">Privacy policy</h1>
+    <p class="se-lead">How Smart Solar handles the information you give us.</p>
+  </div>
+</section>
+<section class="se-section-tight"><div class="se-wrap se-prose">
+<h2>What we collect</h2>
+<p>When you create an account, book a survey or contact us, we collect the details you give us: your name, phone number, email address, property address and information about your electricity use.</p>
+<h2>How we use it</h2>
+<p>We use your details to arrange surveys, prepare quotations, install and service your system, handle payments and warranties, and reply to your messages.</p>
+<h2>Sharing</h2>
+<p>We share information only where it is needed to do the work, for example with your electricity distribution company for a net-metering application. We do not sell your personal information.</p>
+<h2>Your choices</h2>
+<p>You can ask us to correct or delete your information by contacting <a href="mailto:{{ SITE.email }}">{{ SITE.email }}</a>.</p>
+<p class="se-note">This is a plain-language draft. Have it reviewed by a lawyer before you publish.</p>
+</div></section>
+{% endblock %}

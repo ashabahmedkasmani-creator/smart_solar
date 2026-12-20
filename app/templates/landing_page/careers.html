@@ -1,0 +1,19 @@
+{% extends 'landing_page/layout/master.html' %}
+{% block web_title %}Careers{% endblock %}
+{% block landing_content %}
+<section class="se-page-hero">
+  <div class="se-wrap">
+    <div class="se-crumbs"><a href="{{ url_for('index') }}">Home</a> / Careers</div>
+    <h1 class="se-h1" style="font-size:clamp(32px,4.4vw,52px)">Work with Smart Solar</h1>
+    <p class="se-lead">We are growing our survey, installation and support teams.</p>
+  </div>
+</section>
+<section class="se-section-tight">
+  <div class="se-wrap se-grid se-g3">
+    <div class="se-glass se-card"><h2 class="se-h3">Site engineers</h2><p>Survey properties, size systems and sign off installations.</p></div>
+    <div class="se-glass se-card"><h2 class="se-h3">Installation technicians</h2><p>Mount panels, run cabling and commission inverters and batteries.</p></div>
+    <div class="se-glass se-card"><h2 class="se-h3">Sales and customer support</h2><p>Help customers choose a system and stay in touch after handover.</p></div>
+  </div>
+  <div class="se-wrap" style="margin-top:28px"><p class="se-p">No openings listed right now. Send your CV to <a class="se-more" style="margin:0" href="mailto:{{ SITE.email }}">{{ SITE.email }}</a> and tell us which role interests you.</p></div>
+</section>
+{% endblock %}

@@ -1,0 +1,39 @@
+{% extends 'landing_page/layout/master.html' %}
+{% block web_title %}Contact us{% endblock %}
+{% block landing_content %}
+<section class="se-page-hero">
+  <div class="se-wrap">
+    <div class="se-crumbs"><a href="{{ url_for('index') }}">Home</a> / Contact</div>
+    <h1 class="se-h1" style="font-size:clamp(32px,4.4vw,52px)">Talk to us</h1>
+    <p class="se-lead">Questions about system size, installation or pricing? Call, message us on WhatsApp or use the form.</p>
+  </div>
+</section>
+<section class="se-section-tight">
+  <div class="se-wrap" style="display:grid;grid-template-columns:1fr 1.5fr;gap:24px;align-items:start" id="contactGrid">
+    <div class="se-grid">
+      <div class="se-glass se-contact-item"><span class="se-ico"><i class="fa-solid fa-phone"></i></span><div><b>Phone</b><a href="tel:{{ SITE.phone|replace(' ','') }}">{{ SITE.phone }}</a><br><a href="tel:{{ SITE.phone_alt|replace(' ','') }}">{{ SITE.phone_alt }}</a></div></div>
+      <div class="se-glass se-contact-item"><span class="se-ico"><i class="fa-brands fa-whatsapp"></i></span><div><b>WhatsApp</b><a href="https://wa.me/{{ SITE.whatsapp }}" target="_blank" rel="noopener">Message us</a></div></div>
+      <div class="se-glass se-contact-item"><span class="se-ico"><i class="fa-solid fa-envelope"></i></span><div><b>Email</b><a href="mailto:{{ SITE.email }}">{{ SITE.email }}</a><br><a href="mailto:{{ SITE.support_email }}">{{ SITE.support_email }}</a></div></div>
+      <div class="se-glass se-contact-item"><span class="se-ico"><i class="fa-solid fa-location-dot"></i></span><div><b>Office</b><span>{{ SITE.address }}<br>{{ SITE.hours }}</span></div></div>
+    </div>
+    <div class="se-glass se-card" style="padding:32px">
+      <h2 class="se-h3" style="font-size:22px;margin-bottom:18px">Send us a message</h2>
+      {% with messages = get_flashed_messages(with_categories=true) %}{% for category, message in messages %}<div class="se-flash">{{ message }}</div>{% endfor %}{% endwith %}
+      <form method="POST" class="se-form">
+        <div class="se-row2">
+          <div class="se-field"><label for="c-name">Full name</label><input id="c-name" type="text" name="name" required autocomplete="name"></div>
+          <div class="se-field"><label for="c-email">Email</label><input id="c-email" type="email" name="email" required autocomplete="email"></div>
+        </div>
+        <div class="se-row2">
+          <div class="se-field"><label for="c-phone">Phone</label><input id="c-phone" type="tel" name="phone" autocomplete="tel" placeholder="03xx xxxxxxx"></div>
+          <div class="se-field"><label for="c-subject">What is this about?</label>
+            <select id="c-subject" name="subject"><option>A new solar system</option><option>Pricing or a quotation</option><option>Maintenance or service</option><option>Something else</option></select></div>
+        </div>
+        <div class="se-field"><label for="c-msg">Message</label><textarea id="c-msg" name="message" required></textarea></div>
+        <div><button class="se-btn se-btn-primary" type="submit">Send message</button></div>
+      </form>
+    </div>
+  </div>
+</section>
+<style>@media(max-width:900px){ #contactGrid{grid-template-columns:1fr!important} }</style>
+{% endblock %}

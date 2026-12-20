@@ -1,0 +1,36 @@
+<footer class="se-footer">
+  <div class="se-wrap">
+    <div class="se-footer-grid">
+      <div>
+        <a class="se-brand" href="{{ url_for('index') }}" style="padding:0"><img class="se-logo-mark" src="{{ url_for('static', filename='img/logo/logo-mark.svg') }}" width="34" height="34" alt="">Smart Solar</a>
+        <p>Solar for homes and businesses in Pakistan. We survey, design, install and look after your system.</p>
+      </div>
+      <div>
+        <h4>Solutions</h4>
+        <a href="{{ url_for('solutions') }}">What we install</a>
+        <a href="{{ url_for('packages') }}">Packages</a>
+        <a href="{{ url_for('monitoring') }}">Monitoring</a>
+        <a href="{{ url_for('quotations.calculator') }}">Solar calculator</a>
+      </div>
+      <div>
+        <h4>Company</h4>
+        <a href="{{ url_for('about') }}">About us</a>
+        <a href="{{ url_for('projects') }}">Projects</a>
+        <a href="{{ url_for('careers') }}">Careers</a>
+        <a href="{{ url_for('contact') }}">Contact</a>
+      </div>
+      <div>
+        <h4>Cities</h4>
+        <a href="{{ url_for('city_page', slug='karachi') }}">Karachi</a>
+        <a href="{{ url_for('city_page', slug='lahore') }}">Lahore</a>
+        <a href="{{ url_for('city_page', slug='islamabad') }}">Islamabad</a>
+        <a href="{{ url_for('locations') }}">All locations</a>
+      </div>
+    </div>
+    <div class="se-footer-bottom">
+      <span>© 2026 Smart Solar. All rights reserved.</span>
+      <span><a href="{{ url_for('faq') }}">FAQ</a><a href="{{ url_for('privacy') }}">Privacy policy</a><a href="{{ url_for('terms') }}">Terms</a></span>
+    </div>
+  </div>
+</footer>
+<button id="toTop" aria-label="Back to top"><i class="fa-solid fa-arrow-up"></i></button>

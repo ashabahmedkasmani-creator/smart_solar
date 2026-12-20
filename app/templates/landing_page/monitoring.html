@@ -1,0 +1,37 @@
+{% extends 'landing_page/layout/master.html' %}
+{% block web_title %}Monitoring{% endblock %}
+{% block landing_content %}
+<section class="se-page-hero">
+  <div class="se-wrap">
+    <div class="se-crumbs"><a href="{{ url_for('index') }}">Home</a> / Monitoring</div>
+    <h1 class="se-h1" style="font-size:clamp(32px,4.4vw,52px)">See what your system is producing</h1>
+    <p class="se-lead">Installing the panels is half the job. Monitoring tells you if they keep doing it.</p>
+  </div>
+</section>
+<section class="se-section-tight">
+  <div class="se-wrap se-split">
+    <div>
+      <h2 class="se-h2">Production, usage and problems in one place</h2>
+      <p class="se-p">Your customer dashboard shows how your project is progressing, what you have paid, your warranty details and any service requests. When your system is live, it also gives you a view of how it is performing.</p>
+      <ul class="se-list">
+        <li><i class="fa-solid fa-check"></i>Check how much your panels are producing</li>
+        <li><i class="fa-solid fa-check"></i>Spot a drop in output early, before the bill shows it</li>
+        <li><i class="fa-solid fa-check"></i>Request a service visit or raise a complaint online</li>
+        <li><i class="fa-solid fa-check"></i>Keep warranty and quotation documents together</li>
+      </ul>
+      <div class="se-hero-actions"><a class="se-btn se-btn-primary" href="{{ url_for('auth.register') }}">Create an account</a><a class="se-btn se-btn-ghost" href="{{ url_for('contact') }}">Ask about monitoring</a></div>
+    </div>
+    <div class="se-split-img" style="background-image:url('{{ url_for('static', filename='img/solar-city-dusk.png') }}')" role="img" aria-label="Solar-powered city at dusk"></div>
+  </div>
+</section>
+<section class="se-section">
+  <div class="se-wrap">
+    <div class="se-head"><h2 class="se-h2">Looking after the system</h2></div>
+    <div class="se-grid se-g3">
+      <div class="se-glass se-card"><div class="se-ico"><i class="fa-solid fa-broom"></i></div><h3 class="se-h3">Cleaning and inspection</h3><p>Dust cuts output. Maintenance plans cover regular cleaning and a check of fixings, cables and the inverter.</p></div>
+      <div class="se-glass se-card"><div class="se-ico"><i class="fa-solid fa-screwdriver-wrench"></i></div><h3 class="se-h3">Service visits</h3><p>If something stops working, request a visit from your dashboard and follow it until it is closed.</p></div>
+      <div class="se-glass se-card"><div class="se-ico"><i class="fa-solid fa-file-shield"></i></div><h3 class="se-h3">Warranty records</h3><p>Equipment warranties are stored against your project, so you do not need to hunt for paperwork later.</p></div>
+    </div>
+  </div>
+</section>
+{% endblock %}

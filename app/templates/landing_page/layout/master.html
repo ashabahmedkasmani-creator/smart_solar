@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block web_title %}{% endblock %} — {{ APP_TITLE }}</title>
+    <meta name="description" content="{% block meta_desc %}Solar installation in Pakistan: free site survey, system design, installation, net-metering paperwork and monitoring.{% endblock %}">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/human.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/human-floors.css') }}">
+    {% block extra_head %}{% endblock %}
+      <link rel="icon" type="image/svg+xml" href="{{ url_for('static', filename='img/logo/favicon.svg') }}">
+    <link rel="icon" type="image/png" sizes="32x32" href="{{ url_for('static', filename='img/logo/favicon-32.png') }}">
+    <link rel="apple-touch-icon" href="{{ url_for('static', filename='img/logo/apple-touch-icon.png') }}">
+</head>
+  <body class="se-theme">
+    {% include 'landing_page/layout/header.html' %}
+    <main>{% block landing_content %}{% endblock %}</main>
+    {% include 'landing_page/layout/footer2.html' %}
+    {% include 'landing_page/layout/chat_widget.html' %}
+    <script>
+      (function(){
+        var t=document.getElementById('navToggle'),m=document.getElementById('navLinksMobile');
+        if(t&&m) t.addEventListener('click',function(){m.classList.toggle('hidden')});
+        var h=document.getElementById('navbar'),up=document.getElementById('toTop');
+        function onScroll(){ if(h) h.classList.toggle('scrolled',window.scrollY>20); if(up) up.classList.toggle('show',window.scrollY>600); }
+        window.addEventListener('scroll',onScroll,{passive:true}); onScroll();
+        if(up) up.addEventListener('click',function(){window.scrollTo({top:0,behavior:'smooth'})});
+      })();
+    </script>
+    {% block extra_scripts %}{% endblock %}
+  </body>
+</html>

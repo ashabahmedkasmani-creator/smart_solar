@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{% block title %}{% endblock %} — {{ APP_TITLE }}</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+    <style>
+:root{--se-orange:#f07842;--se-sun:#ffbd35;--se-ink:#202521;--se-panel:#292f2b;--se-line:rgba(255,255,255,.09);--se-paper:#f6f3ec}
+*{box-sizing:border-box}body{font-family:'Plus Jakarta Sans',sans-serif}.sidebar-bg{background:#202521!important}.purple-gradient{background:linear-gradient(125deg,#f07842,#ff9b50)!important}.custom-scrollbar{scrollbar-width:thin;scrollbar-color:#59615a transparent}.custom-scrollbar::-webkit-scrollbar{width:6px}.custom-scrollbar::-webkit-scrollbar-thumb{background:#59615a;border-radius:10px}
+.dashboard-role-surface{background:#f3f0e9!important;color:#252b26!important}.dashboard-role-surface aside{background:#202521!important;border-right:1px solid rgba(255,255,255,.08)!important}.dashboard-role-surface aside a{border-radius:11px!important;transition:.2s ease}.dashboard-role-surface aside a:hover{background:rgba(240,120,66,.13)!important;color:#ffbd8a!important}.dashboard-role-surface aside .text-purple-400,.dashboard-role-surface aside .text-purple-300,.dashboard-role-surface aside .text-amber-500{color:#ff9b50!important}.dashboard-role-surface aside .bg-purple-950\/40,.dashboard-role-surface aside .bg-amber-500{background:rgba(240,120,66,.18)!important;border-color:rgba(240,120,66,.24)!important;color:#ffb17c!important}
+.dashboard-role-surface main{background:#f3f0e9!important;color:#252b26!important}.dashboard-role-surface main h1,.dashboard-role-surface main h2,.dashboard-role-surface main h3,.dashboard-role-surface main h4{color:#252b26}.dashboard-role-surface .dashboard-dark-card,.dashboard-role-surface .bg-white{background:#fffdfa!important;border-color:#e5dfd3!important}.dashboard-role-surface .dashboard-dark-card{border-radius:18px;box-shadow:0 8px 25px rgba(32,37,33,.055)}.dashboard-role-surface .dashboard-table th{color:#6b5949;background:#f8f4ec}.dashboard-role-surface .dashboard-table td{color:#333a34;border-color:#eee8dc}.dashboard-role-surface .dashboard-pill{background:#fff0e5;color:#b95025}.dashboard-role-surface .dashboard-action,.dashboard-role-surface button.bg-purple-600,.dashboard-role-surface a.bg-purple-600,.dashboard-role-surface .purple-gradient{background:#f07842!important;color:#201f1b!important}.dashboard-role-surface .dashboard-action:hover{background:#ff9b50!important}.dashboard-role-surface .text-purple-600,.dashboard-role-surface .text-purple-700{color:#c65e30!important}.dashboard-role-surface .bg-purple-50,.dashboard-role-surface .bg-purple-100{background:#fff0e5!important}.dashboard-role-surface .border-purple-200,.dashboard-role-surface .border-purple-300{border-color:#f2c6aa!important}.dashboard-role-surface input,.dashboard-role-surface select,.dashboard-role-surface textarea{border-color:#e5dfd3!important;border-radius:10px!important}.dashboard-role-surface input:focus,.dashboard-role-surface select:focus,.dashboard-role-surface textarea:focus{outline:none;border-color:#f07842!important;box-shadow:0 0 0 3px rgba(240,120,66,.13)!important}.dashboard-role-surface #dashboardSearch{background:#fffdfa!important}.dashboard-role-surface .control-center-card{background:#292f2b;border-color:rgba(240,120,66,.3)}.dashboard-role-surface .control-btn{background:#343c35;border-color:rgba(240,120,66,.3);color:#ffbd8a}.dashboard-role-surface .control-btn-main{background:#f07842;color:#201f1b}.role-access-dropdown summary{border-color:#e5dfd3;background:#fffdfa;color:#343a34}.role-access-menu{border-color:#e5dfd3;background:#fffdfa}.role-access-option{color:#343a34}.role-access-option:hover{background:#fff0e5}
+@media(max-width:767px){.dashboard-role-surface{overflow:auto!important}.dashboard-role-surface aside{width:15rem;max-width:78vw}.dashboard-role-surface main{min-width:0;padding:1rem!important}.dashboard-role-surface #dashboardSearch{max-width:42vw}}
+
+/* Operational dashboard responsive behaviour */
+@media(max-width:767px){
+ body.dashboard-role-surface{display:block!important;width:100%!important;height:auto!important;min-height:100vh!important;overflow-x:hidden!important;overflow-y:auto!important}
+ .dashboard-role-surface aside{position:relative!important;top:auto!important;left:auto!important;width:100%!important;max-width:none!important;max-height:none!important;height:auto!important;overflow:visible!important;border-right:0!important;border-bottom:1px solid rgba(255,255,255,.1)!important}
+ .dashboard-role-surface aside nav{display:flex!important;gap:6px!important;overflow-x:auto!important;white-space:nowrap!important;padding:8px 10px!important}
+ .dashboard-role-surface aside nav a{flex:0 0 auto!important;padding:10px 13px!important}
+ .dashboard-role-surface main{height:auto!important;min-height:calc(100vh - 110px)!important;overflow:visible!important;padding:14px!important;width:100%!important}
+ .dashboard-role-surface main>div:first-child{align-items:flex-start!important;flex-wrap:wrap!important}
+ .dashboard-role-surface #dashboardSearch{width:min(62vw,260px)!important;max-width:100%!important}
+ .dashboard-role-surface table{display:block!important;max-width:100%!important;overflow-x:auto!important;white-space:nowrap!important}
+ .dashboard-role-surface main [class*="grid-cols-"]{grid-template-columns:1fr!important}
+ .dashboard-role-surface main .grid.md\:grid-cols-2,.dashboard-role-surface main .grid.lg\:grid-cols-3{grid-template-columns:1fr!important}
+}
+@media(min-width:768px) and (max-width:1100px){.dashboard-role-surface main{padding:1.25rem!important}.dashboard-role-surface aside{width:13.5rem!important}}
+@media(max-width:420px){.dashboard-role-surface main h1{font-size:1.25rem!important}.dashboard-role-surface main{padding:11px!important}.dashboard-role-surface #dashboardSearch{width:52vw!important}}
+</style>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/human.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/human-floors.css') }}">
+      <link rel="icon" type="image/svg+xml" href="{{ url_for('static', filename='img/logo/favicon.svg') }}">
+    <link rel="icon" type="image/png" sizes="32x32" href="{{ url_for('static', filename='img/logo/favicon-32.png') }}">
+    <link rel="apple-touch-icon" href="{{ url_for('static', filename='img/logo/apple-touch-icon.png') }}">
+</head>
+
+  <body class="se-portal dashboard-role-surface bg-[#f3f0e9] text-slate-800 antialiased h-screen w-screen overflow-hidden flex">
+    <!-- menu -->
+        {% include 'admin/layout/sidebar.html' %}
+
+    <main class="flex-1 h-full overflow-y-auto custom-scrollbar p-6 md:p-8 relative bg-[#f3f0e9]">
+      <div class="flex items-center justify-between gap-4 mb-6">
+        <h1 class="text-2xl font-bold text-slate-900">{% block page_heading %}Dashboard{% endblock %}</h1>
+        <div class="flex items-center gap-4">
+          <button id="notificationBtn" class="w-10 h-10 rounded-full bg-white shadow-sm flex items-center justify-center text-slate-600 hover:bg-slate-100 border border-slate-200" type="button" title="Notifications"><i class="fa-regular fa-bell text-sm"></i></button>
+          <div class="relative">
+            <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-xs"></i>
+            <input id="dashboardSearch" type="text" placeholder="Type here to search" class="pl-9 pr-4 py-2.5 text-xs bg-white rounded-full shadow-sm border border-slate-200 focus:outline-none focus:ring-2 focus:ring-orange-400 w-64" />
+          </div>
+        </div>
+      </div>
+
+      <div id="dashboardAlerts" class="space-y-2 mb-4">
+        {% with messages = get_flashed_messages(with_categories=true) %}
+        {% for category, message in messages %}
+        <div class="bg-white border border-orange-200 rounded-2xl px-4 py-3 text-xs shadow-sm">{{ message }}</div>
+        {% endfor %}
+        {% endwith %}
+      </div>
+
+      <!-- Same visual dashboard composition as the supplied UI: purple hero, cards, lists and right column. -->
+      <!-- <div class="purple-gradient rounded-3xl p-8 text-white relative overflow-hidden flex items-center justify-between shadow-xl shadow-purple-500/10 min-h-[190px] mb-8">
+        <div class="max-w-md space-y-3 relative z-10">
+          <span class="text-[10px] font-bold tracking-widest uppercase bg-white/20 px-2.5 py-1 rounded-md backdrop-blur-sm">Solar Management Platform</span>
+          <h2 class="text-2xl md:text-3xl font-extrabold leading-tight">Manage your Smart Solar workflow from one dashboard</h2>
+          <p class="text-[11px] text-purple-100 font-light leading-relaxed">Your assigned modules, projects, customer work and operational actions are available through the same dashboard interface.</p>
+        </div>
+        <img src="https://images.unsplash.com/photo-1516450360452-9312f5e86fc7?auto=format&fit=crop&q=80&w=400" class="w-64 h-full object-cover absolute right-0 bottom-0 opacity-80 mix-blend-overlay hidden sm:block" alt="Dashboard Graphic" />
+      </div> -->
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+        <div class="lg:col-span-12 space-y-6">
+          {% block dashboard_content %}{% endblock %}
+        </div>
+        <!-- <div class="lg:col-span-4 space-y-6">
+          <div>
+            <h3 class="font-bold text-slate-900 text-base mb-3">Your Access</h3>
+            <div class="space-y-3">
+              {% for r in roles %}
+              <a href="{{ url_for(dashboard_for(r)) }}" class="flex items-center justify-between bg-white p-3.5 rounded-2xl shadow-sm border border-slate-100 no-underline hover:shadow transition">
+                <div class="flex items-center gap-3"><div class="w-11 h-11 rounded-full bg-purple-100 text-purple-600 flex items-center justify-center"><i class="fa-solid fa-layer-group"></i></div><div><h5 class="text-xs font-bold text-slate-900">{{ label_for(r) }}</h5><p class="text-[10px] dashboard-muted-text">Open role workspace</p></div></div>
+                <i class="fa-solid fa-chevron-right text-slate-300 text-xs"></i>
+              </a>
+              {% endfor %}
+            </div>
+          </div>
+          {% block dashboard_sidebar %}{% endblock %}
+        </div> -->
+      </div>
+
+      <!-- <div class="control-center-card">
+
+        <div class="control-center-header">
+            <h4 style="color:#120e1e;">Smart Solar Control Center</h4>
+            <p style="color:#120e1e;">{{ session.get('user_name', 'User') }}</p>
+        </div>
+    
+        <div class="control-center-buttons">
+    
+            <a  href="{{ url_for('index') }}" class="control-btn">
+                <i class="fa-solid fa-house"></i>
+            </a>
+    
+            <button id="scrollTopBtn" class="control-btn control-btn-main" type="button">
+                <i class="fa-solid fa-arrow-up"></i>
+            </button>
+    
+            <a href="{{ url_for('auth.logout') }}" class="control-btn">
+                <i class="fa-solid fa-right-from-bracket"></i>
+            </a>
+    
+        </div>
+    
+    </div> -->
+    </main>
+
+    <script>
+      const search = document.getElementById('dashboardSearch');
+      if (search) search.addEventListener('input', () => {
+        const q = search.value.toLowerCase().trim();
+        document.querySelectorAll('.dashboard-searchable').forEach(el => {
+          el.style.display = !q || el.innerText.toLowerCase().includes(q) ? '' : 'none';
+        });
+      });
+      document.getElementById('notificationBtn')?.addEventListener('click', () => document.getElementById('dashboardAlerts')?.scrollIntoView({behavior:'smooth', block:'start'}));
+      document.getElementById('scrollTopBtn')?.addEventListener('click', () => document.querySelector('main')?.scrollTo({top:0, behavior:'smooth'}));
+    </script>
+  </body>
+</html>

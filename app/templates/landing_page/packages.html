@@ -1,0 +1,30 @@
+{% extends 'landing_page/layout/master.html' %}
+{% block web_title %}Packages{% endblock %}
+{% block landing_content %}
+<section class="se-page-hero">
+  <div class="se-wrap">
+    <div class="se-crumbs"><a href="{{ url_for('index') }}">Home</a> / Packages</div>
+    <h1 class="se-h1" style="font-size:clamp(32px,4.4vw,52px)">Solar packages</h1>
+    <p class="se-lead">Ready-made systems to start from. After the survey we adjust size and equipment to your property.</p>
+  </div>
+</section>
+<section class="se-section-tight">
+  <div class="se-wrap se-grid se-g3">
+    {% for pkg in packages %}
+    <article class="se-glass se-card">
+      <span class="se-tag">{{ pkg.system_type }}</span>
+      <h2 class="se-h3" style="margin-top:14px">{{ pkg.name }}</h2>
+      <div class="se-price">Rs {{ "{:,.0f}".format(pkg.price) if pkg.price else 'On request' }}</div>
+      <ul>
+        <li><i class="fa-solid fa-check"></i>{{ pkg.panels_info }} panels</li>
+        <li><i class="fa-solid fa-check"></i>{{ pkg.inverter_info }} inverter</li>
+        <li><i class="fa-solid fa-check"></i>{{ pkg.warranty_years }}-year performance warranty</li>
+      </ul>
+      <a class="se-btn se-btn-primary se-btn-sm" style="margin-top:22px" href="{{ url_for('surveys.index', package_id=pkg.id) if session.get('user_id') else url_for('auth.login') }}">{{ 'Choose and book a survey' if session.get('user_id') else 'Log in to book' }}</a>
+    </article>
+    {% else %}
+    <p class="se-glass se-card se-empty" style="grid-column:1/-1">Packages will appear here once they are added.</p>
+    {% endfor %}
+  </div>
+</section>
+{% endblock %}

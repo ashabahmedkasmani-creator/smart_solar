@@ -1,0 +1,32 @@
+{% extends 'landing_page/layout/master.html' %}
+{% block web_title %}Projects{% endblock %}
+{% block landing_content %}
+<section class="se-page-hero">
+  <div class="se-wrap">
+    <div class="se-crumbs"><a href="{{ url_for('index') }}">Home</a> / Projects</div>
+    <h1 class="se-h1" style="font-size:clamp(32px,4.4vw,52px)">Our work</h1>
+    <p class="se-lead">A look at the kinds of systems we design and install.</p>
+  </div>
+</section>
+<section class="se-section-tight">
+  <div class="se-wrap se-grid se-g3">
+    <article class="se-glass" style="overflow:hidden">
+      <div style="height:220px;background:#1a211d url('{{ url_for('static', filename='img/solar-rooftop-reference.jpg') }}') center/cover"></div>
+      <div class="se-card"><span class="se-tag">Residential</span><h2 class="se-h3" style="margin-top:12px">Home rooftop systems</h2><p>On-grid and hybrid systems for houses, sized to the family's bills and the available roof.</p></div>
+    </article>
+    <article class="se-glass" style="overflow:hidden">
+      <div style="height:220px;background:#1a211d url('{{ url_for('static', filename='img/solar-city-dusk.png') }}') center/cover"></div>
+      <div class="se-card"><span class="se-tag">Commercial</span><h2 class="se-h3" style="margin-top:12px">Shops, offices and clinics</h2><p>Daytime-heavy loads where solar pays back quickly and net-metering keeps the surplus useful.</p></div>
+    </article>
+    <article class="se-glass" style="overflow:hidden">
+      <div style="height:220px;background:linear-gradient(135deg,#1d2a22,#2a3a2f)"></div>
+      <div class="se-card"><span class="se-tag">Industrial</span><h2 class="se-h3" style="margin-top:12px">Factories and farms</h2><p>Larger arrays and off-grid setups for sites that run heavy equipment or have no reliable grid.</p></div>
+    </article>
+  </div>
+  <div class="se-wrap" style="margin-top:20px"><p class="se-note">Add real project photos, locations and system sizes here as they are completed.</p></div>
+</section>
+<section class="se-section-tight"><div class="se-wrap"><div class="se-glass se-cta">
+  <div><h2 class="se-h2">Planning a project of your own?</h2><p>Tell us about the property and we will take it from there.</p></div>
+  <a class="se-btn se-btn-primary" href="{{ url_for('surveys.index') }}">Book a free survey</a>
+</div></div></section>
+{% endblock %}

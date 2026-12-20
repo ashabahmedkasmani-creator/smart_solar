@@ -1,0 +1,91 @@
+<!-- Smart Solar live chat: closed by default; initialized only after the user opens it. -->
+<div id="solarChatRoot" class="se-chat-root">
+  <button id="solarChatToggle" class="se-chat-toggle" type="button" aria-label="Open Smart Solar chat" aria-expanded="false" aria-controls="solarChatPanel">
+    <i class="fa-regular fa-message" aria-hidden="true"></i><span class="se-chat-toggle-label">Chat with us</span>
+  </button>
+  <section id="solarChatPanel" class="se-chat-panel" aria-label="Smart Solar Assistant" aria-hidden="true" inert hidden>
+    <header class="se-chat-header">
+      <div class="se-chat-avatar"><i class="fa-solid fa-sun"></i></div>
+      <div class="se-chat-heading"><strong>Smart Solar Assistant</strong><span><i></i><b id="solarChatStatusLabel">Online</b></span></div>
+      <button id="solarChatClose" class="se-chat-close" type="button" aria-label="Close chat"><i class="fa-solid fa-xmark"></i></button>
+    </header>
+    <div id="solarChatBanner" class="se-chat-banner" hidden></div>
+    <div id="solarChatMessages" class="se-chat-messages" aria-live="polite" aria-relevant="additions"></div>
+    <div id="solarChatTyping" class="se-chat-typing" hidden>Smart Solar Assistant is typing…</div>
+    <form id="solarChatForm" class="se-chat-form">
+      <input id="solarChatInput" type="text" placeholder="Write a message…" autocomplete="off" aria-label="Your message" maxlength="2000">
+      <button type="submit" aria-label="Send message"><i class="fa-solid fa-arrow-up"></i></button>
+    </form>
+  </section>
+</div>
+<style>
+.se-chat-root{font-family:'Plus Jakarta Sans',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;--chat-ink:#f1f3ee;--chat-muted:#aab3a9;--chat-orange:#f07842;--chat-line:rgba(255,255,255,.13)}
+.se-chat-root *{box-sizing:border-box}
+.se-chat-toggle{position:fixed;right:22px;bottom:22px;z-index:9998;display:flex;align-items:center;gap:10px;min-height:56px;padding:0 20px 0 12px;border:1px solid rgba(255,255,255,.2);border-radius:999px;background:rgba(24,31,27,.82);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);color:#fff;box-shadow:0 12px 32px rgba(0,0,0,.35),inset 0 1px rgba(255,255,255,.12);cursor:pointer;font-family:inherit;transition:transform .2s,border-color .2s}
+.se-chat-toggle:hover{transform:translateY(-2px);border-color:rgba(240,120,66,.6)}
+.se-chat-toggle[hidden]{display:none!important}
+.se-chat-toggle>i{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--chat-orange);color:#1b1511;font-size:15px}
+.se-chat-toggle-label{font-size:15px;font-weight:600}
+.se-chat-panel{position:fixed;right:22px;bottom:22px;z-index:9999;display:flex;flex-direction:column;width:390px;max-width:calc(100vw - 24px);height:min(600px,calc(100dvh - 44px));overflow:hidden;border:1px solid rgba(255,255,255,.16);border-radius:22px;background:linear-gradient(160deg,rgba(32,41,35,.94),rgba(13,18,15,.97));-webkit-backdrop-filter:blur(26px) saturate(140%);backdrop-filter:blur(26px) saturate(140%);color:var(--chat-ink);box-shadow:0 24px 70px rgba(0,0,0,.5),inset 0 1px rgba(255,255,255,.09);transform-origin:bottom right;animation:seChatIn .2s ease-out both}
+.se-chat-panel[hidden]{display:none!important}
+@keyframes seChatIn{from{opacity:0;transform:translateY(10px) scale(.98)}to{opacity:1;transform:none}}
+.se-chat-header{display:flex;align-items:center;gap:12px;padding:16px 16px 14px;border-bottom:1px solid var(--chat-line);background:rgba(255,255,255,.04)}
+.se-chat-avatar{display:grid;place-items:center;width:42px;height:42px;flex:none;border-radius:50%;background:var(--chat-orange);color:#1b1511;font-size:17px}
+.se-chat-heading{display:flex;flex:1;min-width:0;flex-direction:column;gap:3px}
+.se-chat-heading strong{font-size:16px;font-weight:700;letter-spacing:-.01em}
+.se-chat-heading span{display:flex;align-items:center;gap:7px;color:var(--chat-muted);font-size:13.5px}
+.se-chat-heading span i{width:8px;height:8px;border-radius:50%;background:#7fcf95;box-shadow:0 0 8px rgba(127,207,149,.5)}
+.se-chat-heading span b{font-weight:500}
+.se-chat-close{display:grid;place-items:center;width:40px;height:40px;flex:none;border:1px solid var(--chat-line);border-radius:50%;background:rgba(255,255,255,.05);color:#fff;font-size:16px;cursor:pointer}
+.se-chat-close:hover{background:rgba(255,255,255,.12)}
+.se-chat-banner{padding:10px 16px;border-bottom:1px solid rgba(240,120,66,.18);background:rgba(240,120,66,.1);color:#ffc6a6;font-size:13.5px;line-height:1.5}
+.se-chat-banner[hidden],.se-chat-typing[hidden]{display:none!important}
+.se-chat-messages{display:flex;flex:1;min-height:0;flex-direction:column;gap:10px;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;padding:16px;scrollbar-width:thin;scrollbar-color:rgba(255,255,255,.2) transparent}
+.se-chat-messages>p{color:var(--chat-muted);font-size:14.5px}
+.se-chat-bubble-row{display:flex}
+.se-chat-bubble-row.user{justify-content:flex-end}
+.se-chat-bubble{max-width:85%;padding:11px 14px;border:1px solid rgba(255,255,255,.09);border-radius:16px 16px 16px 5px;background:rgba(255,255,255,.08);color:#eceee9;font-size:15px;line-height:1.55;white-space:pre-line;overflow-wrap:anywhere}
+.se-chat-bubble-row.user .se-chat-bubble{border-color:transparent;border-radius:16px 16px 5px 16px;background:var(--chat-orange);color:#1b1511;font-weight:500}
+.se-chat-bubble-row.sales .se-chat-bubble{background:rgba(83,111,91,.3);border-color:rgba(143,189,142,.25)}
+.se-chat-typing{padding:0 16px 10px;color:var(--chat-muted);font-size:13.5px}
+.se-chat-form{display:flex;gap:10px;padding:12px 12px calc(12px + env(safe-area-inset-bottom,0px));border-top:1px solid var(--chat-line);background:rgba(255,255,255,.03)}
+.se-chat-form input{min-width:0;flex:1;height:46px;padding:0 16px;border:1px solid rgba(255,255,255,.16);border-radius:999px;outline:none;background:rgba(0,0,0,.25);color:#f6f4ee;font-size:16px;font-family:inherit}
+.se-chat-form input::placeholder{color:#8a948b}
+.se-chat-form input:focus{border-color:rgba(240,120,66,.7);box-shadow:0 0 0 3px rgba(240,120,66,.14)}
+.se-chat-form button{display:grid;place-items:center;width:46px;height:46px;flex:none;border:0;border-radius:50%;background:var(--chat-orange);color:#1b1511;font-size:16px;cursor:pointer}
+.se-chat-form button:hover{background:#ff8d58}
+.se-chat-toggle:focus-visible,.se-chat-close:focus-visible,.se-chat-form button:focus-visible{outline:2px solid #ffbd35;outline-offset:2px}
+
+/* Phones: round button, and the chat opens as a full-screen sheet */
+@media(max-width:640px){
+  .se-chat-toggle{right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));width:58px;height:58px;min-height:0;padding:0;justify-content:center;gap:0}
+  .se-chat-toggle>i{width:100%;height:100%;background:var(--chat-orange);font-size:22px}
+  .se-chat-toggle-label{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+  .se-chat-panel{inset:0;width:100%;max-width:none;height:100dvh;border:0;border-radius:0;animation:seChatUp .22s ease-out both}
+  .se-chat-header{padding:calc(14px + env(safe-area-inset-top,0px)) 14px 12px}
+  .se-chat-messages{padding:14px}
+  .se-chat-bubble{max-width:88%}
+}
+@keyframes seChatUp{from{transform:translateY(24px);opacity:0}to{transform:none;opacity:1}}
+html.se-chat-open,html.se-chat-open body{overflow:hidden}
+@media(max-width:640px){html.se-chat-open .se-header,html.se-chat-open #toTop{display:none}}
+@media(prefers-reduced-motion:reduce){.se-chat-panel,.se-chat-toggle{animation:none;transition:none}}
+</style>
+<script>
+(function(){
+  const toggleBtn=document.getElementById('solarChatToggle'),closeBtn=document.getElementById('solarChatClose'),panel=document.getElementById('solarChatPanel'),messagesBox=document.getElementById('solarChatMessages'),form=document.getElementById('solarChatForm'),input=document.getElementById('solarChatInput'),typingIndicator=document.getElementById('solarChatTyping'),banner=document.getElementById('solarChatBanner'),statusLabel=document.getElementById('solarChatStatusLabel');
+  if(!toggleBtn||!panel||!form)return;
+  let initialized=false,afterId=0,currentStatus='bot',pollTimer=null;
+  function bubble(m){const row=document.createElement('div');row.className='se-chat-bubble-row '+(m.sender_type==='user'?'user':m.sender_type==='sales'?'sales':'assistant');const inner=document.createElement('div');inner.className='se-chat-bubble';inner.textContent=m.message||'';row.appendChild(inner);return row;}
+  function renderMessages(list){(list||[]).forEach(m=>{messagesBox.appendChild(bubble(m));afterId=Math.max(afterId,Number(m.id)||0)});messagesBox.scrollTop=messagesBox.scrollHeight;}
+  function applyStatus(status){currentStatus=status||'bot';if(currentStatus==='active'){statusLabel.textContent='Sales representative connected';banner.hidden=false;banner.textContent='A member of our sales team has joined the conversation.';}else if(currentStatus==='pending_sales'){statusLabel.textContent='Online · sales notified';banner.hidden=false;banner.textContent='Our sales team has been notified. The assistant can help in the meantime.';}else{statusLabel.textContent='Online';banner.hidden=true;banner.textContent='';}}
+  async function initChat(){try{const res=await fetch('{{ url_for("chatbot.init") }}');if(!res.ok)throw new Error('Chat unavailable');const data=await res.json();renderMessages(data.messages||[]);applyStatus(data.status);startPolling();}catch(e){const p=document.createElement('p');p.textContent='Chat is temporarily unavailable. Please try again shortly.';messagesBox.replaceChildren(p);}}
+  async function poll(){try{const res=await fetch(`{{ url_for("chatbot.poll") }}?after_id=${afterId}`);if(!res.ok)return;const data=await res.json();if(data.messages?.length)renderMessages(data.messages);if(data.status!==currentStatus)applyStatus(data.status);}catch(e){}}
+  function startPolling(){if(!pollTimer)pollTimer=setInterval(poll,4500);}
+  function openPanel(){document.documentElement.classList.add('se-chat-open');panel.hidden=false;panel.inert=false;panel.setAttribute('aria-hidden','false');toggleBtn.setAttribute('aria-expanded','true');toggleBtn.hidden=true;if(!initialized){initialized=true;initChat();}requestAnimationFrame(()=>input.focus());}
+  function closePanel(){document.documentElement.classList.remove('se-chat-open');panel.hidden=true;panel.inert=true;panel.setAttribute('aria-hidden','true');toggleBtn.hidden=false;toggleBtn.setAttribute('aria-expanded','false');toggleBtn.focus();}
+  toggleBtn.addEventListener('click',openPanel);closeBtn.addEventListener('click',closePanel);
+  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!panel.hidden)closePanel()});
+  form.addEventListener('submit',async e=>{e.preventDefault();const message=input.value.trim();if(!message)return;input.value='';messagesBox.appendChild(bubble({sender_type:'user',message}));messagesBox.scrollTop=messagesBox.scrollHeight;typingIndicator.hidden=currentStatus==='active';try{const res=await fetch('{{ url_for("chatbot.send") }}',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({message})});if(!res.ok)throw new Error('Send failed');const data=await res.json();typingIndicator.hidden=true;renderMessages((data.messages||[]).slice(1));if(data.messages?.length)afterId=Math.max(afterId,Number(data.messages[data.messages.length-1].id)||0);applyStatus(data.status);}catch(err){typingIndicator.hidden=true;const p=document.createElement('p');p.textContent='Message could not be sent. Please try again.';messagesBox.appendChild(p);}});
+})();
+</script>

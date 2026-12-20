@@ -1,0 +1,32 @@
+{% extends 'landing_page/layout/master.html' %}
+{% block web_title %}Solar installation in {{ city.name }}{% endblock %}
+{% block meta_desc %}Solar installation in {{ city.name }}: free survey, design, installation and {{ city.disco }} net-metering support.{% endblock %}
+{% block landing_content %}
+<section class="se-page-hero">
+  <div class="se-wrap">
+    <div class="se-crumbs"><a href="{{ url_for('index') }}">Home</a> / <a href="{{ url_for('locations') }}">Locations</a> / {{ city.name }}</div>
+    <h1 class="se-h1" style="font-size:clamp(32px,4.4vw,52px)">Solar installation in {{ city.name }}</h1>
+    <p class="se-lead">{{ city.summary }}</p>
+    <div class="se-hero-actions"><a class="se-btn se-btn-primary" href="{{ url_for('surveys.index') }}">Book a free survey in {{ city.name }}</a><a class="se-btn se-btn-ghost" href="{{ url_for('quotations.calculator') }}">Estimate your system</a></div>
+  </div>
+</section>
+<section class="se-section-tight">
+  <div class="se-wrap se-split" style="align-items:start">
+    <div>
+      <h2 class="se-h2">What to know in {{ city.name }}</h2>
+      <ul class="se-list">{% for p in city.points %}<li><i class="fa-solid fa-check"></i>{{ p }}</li>{% endfor %}</ul>
+    </div>
+    <div class="se-glass se-card">
+      <h3 class="se-h3">Net-metering with {{ city.disco }}</h3>
+      <p>We prepare the application, submit it and follow it up with {{ city.disco }}. Rules and buyback rates change, so we confirm the current terms with you before you commit.</p>
+      <a class="se-more" href="{{ url_for('faq') }}">Read the FAQ</a>
+    </div>
+  </div>
+</section>
+<section class="se-section-tight">
+  <div class="se-wrap">
+    <h2 class="se-h2" style="font-size:24px">Other cities</h2>
+    <div class="se-cities">{% for c in CITIES if c.slug != city.slug %}<a class="se-city" href="{{ url_for('city_page', slug=c.slug) }}">{{ c.name }}</a>{% endfor %}</div>
+  </div>
+</section>
+{% endblock %}

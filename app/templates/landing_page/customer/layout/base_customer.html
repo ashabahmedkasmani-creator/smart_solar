@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{% block title %}Customer dashboard{% endblock %} — Smart Solar</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"><script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/landing/style.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/human.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/human-floors.css') }}">
+    <link rel="icon" type="image/svg+xml" href="{{ url_for('static', filename='img/logo/favicon.svg') }}">
+    <link rel="icon" type="image/png" sizes="32x32" href="{{ url_for('static', filename='img/logo/favicon-32.png') }}">
+    <link rel="apple-touch-icon" href="{{ url_for('static', filename='img/logo/apple-touch-icon.png') }}">
+</head><body class="sc-customer-app se-portal">
+  <div class="sc-customer-shell">{% include 'landing_page/customer/layout/sidebar.html' %}
+    <div class="sc-customer-main">
+      <header class="sc-customer-topbar"><div><span class="sc-topbar-kicker">Customer portal</span><h1>{% block header_title %}Your dashboard{% endblock %}</h1></div><div class="sc-customer-top-actions"><a href="{{ url_for('notifications.index') }}" class="sc-top-icon" aria-label="Notifications"><i class="fa-regular fa-bell"></i></a><div class="sc-user-menu"><button id="scProfileButton" class="sc-user-button"><span>{{ session.get('user_name', 'U')[:1].upper() }}</span><b>{{ session.get('user_name', 'Customer') }}</b><i class="fa-solid fa-chevron-down"></i></button><div id="scProfileDropdown" class="sc-user-dropdown hidden"><a href="{{ url_for('customers.profile') }}"><i class="fa-regular fa-user"></i> Profile settings</a><a href="{{ url_for('auth.logout') }}"><i class="fa-solid fa-arrow-right-from-bracket"></i> Sign out</a></div></div></div></header>
+      <main class="sc-customer-content">
+        {% with messages = get_flashed_messages(with_categories=true) %}{% if messages %}<div class="sc-flashes">{% for category, message in messages %}<div class="flash-msg flash-{{ 'danger' if category == 'danger' else ('success' if category == 'success' else ('warning' if category == 'warning' else 'info')) }}">{{ message }}</div>{% endfor %}</div>{% endif %}{% endwith %}
+        {% block content %}{% endblock %}
+      </main>
+    </div>
+  </div>
+  <script>const scProfileButton=document.getElementById('scProfileButton');const scProfileDropdown=document.getElementById('scProfileDropdown');if(scProfileButton&&scProfileDropdown){scProfileButton.addEventListener('click',e=>{e.stopPropagation();scProfileDropdown.classList.toggle('hidden')});document.addEventListener('click',()=>scProfileDropdown.classList.add('hidden'));}</script>
+  {% include 'landing_page/layout/chat_widget.html' %}
+</body></html>
