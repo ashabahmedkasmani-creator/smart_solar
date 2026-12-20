@@ -220,3 +220,5 @@ __marimo__/
 
 app/static/uploads
 app/static/uploads/
+.vercel
+.env*
